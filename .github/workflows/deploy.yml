@@ -35,7 +35,7 @@ jobs:
         run: node scripts/fetch-static-feeds.mjs || true
 
       - name: Build static site
-        run: npm run build
+        run: npm run build -- --base=./
 
       - name: Create SPA 404 fallback
         run: cp dist/index.html dist/404.html
