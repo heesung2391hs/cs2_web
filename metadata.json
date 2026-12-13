@@ -1,0 +1,6 @@
+{
+  "name": "Counter-Strike 2 Landing Page & AK-47 Aim Lab",
+  "description": "Counter-Strike 2 official tactical redesign with interactive 6-block Bento grid, Web Audio AK-47 sound synthesis, and 2D Aim Trainer (Grid Flick & 30-round Spray Tracer).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

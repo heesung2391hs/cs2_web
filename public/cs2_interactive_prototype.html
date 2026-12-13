@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counter-Strike 2 - Official Tactical Redesign & AK-47 Aim Lab</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            csBg: '#090B10',
+            csCard: '#10131B',
+            csElevated: '#161A24',
+            csGold: '#F59E0B',
+            csCyan: '#38BDF8',
+            csGreen: '#00FF00',
+          },
+          fontFamily: {
+            display: ['Barlow Condensed', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #090B10;
+      color-scheme: dark;
+    }
+    body {
+      background-color: #090B10;
+      color: #E5E7EB;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="relative selection:bg-[#F59E0B] selection:text-black">
+
+  <!-- GNB Header -->
+  <header class="sticky top-0 z-40 bg-[#090B10]/85 backdrop-blur-md border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-8 px-4 sm:px-6 lg:px-8 h-16">
+      <a href="#" class="font-display font-bold tracking-tight text-white whitespace-nowrap shrink-0 flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-[#F59E0B] text-black text-base font-black tracking-tighter shrink-0">
+          CS2
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="text-lg sm:text-xl">Counter-Strike 2</span>
+          <span class="text-xs font-sans font-medium text-gray-300 tracking-normal mt-1">팬 메이드, 공식 아님</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-400">
+        <a href="#game-tech" class="hover:text-white hover:underline underline-offset-4 decoration-[#F59E0B] transition-colors whitespace-nowrap">엔진 기술</a>
+        <a href="#esports-hub" class="hover:text-white hover:underline underline-offset-4 decoration-[#F59E0B] transition-colors whitespace-nowrap">이스포츠</a>
+        <a href="#arsenal-maps" class="hover:text-white hover:underline underline-offset-4 decoration-[#F59E0B] transition-colors whitespace-nowrap">무기 &amp; 맵</a>
+        <a href="#aim-lab" class="text-[#F59E0B] hover:text-[#FBBF24] hover:underline underline-offset-4 transition-colors whitespace-nowrap">에임 훈련소</a>
+        <a href="#credits" class="hover:text-white hover:underline underline-offset-4 decoration-[#38BDF8] transition-colors whitespace-nowrap">Credits</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="global-sound-toggle" class="min-h-[44px] sm:min-h-0 px-3 sm:px-2.5 py-2 sm:py-1.5 bg-[#10131B] border border-white/[0.08] rounded-md text-gray-300 hover:text-[#F59E0B] text-xs font-mono whitespace-nowrap inline-flex items-center">
+          🔊 사운드 ON
+        </button>
+        <a href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noreferrer" class="min-h-[44px] sm:min-h-0 px-4 py-2.5 sm:py-2 bg-[#F59E0B] hover:bg-[#D97706] text-black font-semibold text-xs rounded-md transition-colors whitespace-nowrap inline-flex items-center">
+          Steam 플레이 ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative w-full bg-[#090B10] border-b border-white/[0.08] overflow-hidden select-none">
+    <div class="relative min-h-[580px] lg:min-h-[620px] flex items-end">
+      <img
+        src="./cs2_hero.jpg"
+        onerror="this.style.display='none'"
+        alt="Counter-Strike 2 Source 2 tactical arena"
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+      />
+      <div class="absolute inset-0 bg-[#090B10]/65 md:bg-transparent pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#090B10]/95 via-[#090B10]/85 to-[#090B10]/70 md:from-[#090B10] md:via-[#090B10]/85 md:to-[#090B10]/30 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/55 md:via-transparent to-[#090B10]/75 md:to-[#090B10]/50 pointer-events-none"></div>
+
+      <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-gray-300 mb-5">
+            <span class="text-[#F59E0B] font-semibold">Source 2 Engine</span>
+            <span class="text-gray-600">·</span>
+            <span>Sub-Tick Architecture</span>
+            <span class="text-gray-600">·</span>
+            <span>Volumetric Smoke</span>
+          </div>
+
+          <h1 class="font-display font-bold text-white tracking-tight leading-[0.98] mb-5" style="font-size: clamp(2.6rem, 5.2vw, 4.4rem); text-wrap: balance;">
+            Beyond the Tick.
+            <br />
+            <span class="text-[#F59E0B]">Precision Rebuilt.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-gray-200 sm:text-gray-300 leading-relaxed max-w-xl mb-8">
+            탄환에 반응해 흩어지는 입체 연막탄, 틱 간격 없는 밀리초 단위 서브틱 판정,
+            실시간 프로 대회 일정과 브라우저 AK-47 에임 트레이너까지 한 화면에서 경험하세요.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#aim-lab" class="min-h-[44px] px-6 py-3 bg-[#F59E0B] hover:bg-[#D97706] text-black font-semibold text-sm rounded-md transition-colors inline-flex items-center whitespace-nowrap">
+              AK-47 에임 훈련 시작 →
+            </a>
+            <a href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noreferrer" class="min-h-[44px] px-5 py-3 bg-[#10131B]/90 hover:bg-[#161A24] border border-white/[0.14] text-white font-medium text-sm rounded-md transition-colors inline-flex items-center whitespace-nowrap">
+              Steam 무료 설치 ↗
+            </a>
+            <span class="text-xs font-mono text-gray-300 sm:text-gray-400 px-2 py-2">배경 클릭 시 AK-47 격발음 재생</span>
+          </div>
+        </div>
+
+        <div class="mt-14 pt-6 border-t border-white/[0.12] grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div>
+            <div class="text-xs sm:text-[11px] font-mono text-gray-300 sm:text-gray-400 mb-1">Network Tickless</div>
+            <div class="text-base font-semibold text-white">Sub-Tick 정밀 판정</div>
+          </div>
+          <div>
+            <div class="text-xs sm:text-[11px] font-mono text-gray-300 sm:text-gray-400 mb-1">Esports Feed</div>
+            <div class="text-base font-semibold text-white">Liquipedia 실시간 대진표</div>
+          </div>
+          <div>
+            <div class="text-xs sm:text-[11px] font-mono text-gray-300 sm:text-gray-400 mb-1">3D &amp; Radar</div>
+            <div class="text-base font-semibold text-white">AK-47 3D · 공식 맵 레이더</div>
+          </div>
+          <div>
+            <div class="text-xs sm:text-[11px] font-mono text-gray-300 sm:text-gray-400 mb-1">Aim Engine</div>
+            <div class="text-base font-semibold text-white">1:1 Grid Flick &amp; 30발 반동</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid 6 Blocks -->
+  <section class="w-full bg-[#090B10] py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
+        <div>
+          <div class="text-xs font-mono text-[#F59E0B] mb-2">
+            Core Ecosystem
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight font-display text-white">
+            Counter-Strike 2 핵심 시스템
+          </h2>
+        </div>
+        <p class="text-sm text-gray-400 max-w-md leading-relaxed">
+          소스 2 연막·서브틱, 실시간 프로 대회 일정, AK-47 3D 인스펙트, 공식 맵 레이더와 실전 프레임 분석을 한 화면에 담았습니다.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
+
+        <!-- Block 1: Dynamic Smoke & Sub-tick Spotlight -->
+        <div id="game-tech" class="scroll-mt-20 md:col-span-2 lg:col-span-6 bg-[#121724] border border-white/[0.1] border-t-2 border-t-[#38BDF8] rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between pb-4 border-b border-white/[0.08] gap-4 mb-5">
+              <div>
+                <div class="text-xs font-mono text-[#38BDF8] tracking-wide">01. Core Engine Spotlight · 핵심 시스템</div>
+                <h3 class="text-2xl sm:text-3xl font-bold font-display text-white tracking-tight mt-1">서브틱 (Sub-Tick) 정밀 판정 &amp; 반응형 연막탄</h3>
+                <p class="text-xs sm:text-sm text-gray-300 mt-1.5">클릭 순간의 타임스탬프를 틱 대기 없이 직접 서버에 기록해 교전 판정과 물리 연막을 동기화합니다.</p>
+              </div>
+              <button id="btn-smoke-grenade" class="min-h-[44px] sm:min-h-0 px-3.5 py-2.5 sm:py-2 bg-[#F59E0B]/15 hover:bg-[#F59E0B]/25 border border-[#F59E0B]/40 text-[#F59E0B] text-xs font-semibold rounded-md transition-colors self-start whitespace-nowrap shrink-0">
+                HE 수류탄 투척
+              </button>
+            </div>
+
+            <!-- Key Telemetry Highlight Strip -->
+            <div class="grid grid-cols-3 divide-x divide-white/[0.08] bg-[#0B0E16] border border-white/[0.07] rounded-lg mb-5">
+              <div class="px-3 sm:px-4 py-3">
+                <span class="text-xs sm:text-[11px] font-mono text-gray-400 block">Sub-Tick 판정 지연</span>
+                <span class="text-lg sm:text-xl font-bold font-mono tabular-nums text-[#38BDF8]">0.0 ms</span>
+              </div>
+              <div class="px-3 sm:px-4 py-3">
+                <span class="text-xs sm:text-[11px] font-mono text-gray-400 block">64-Tick 대기 오차</span>
+                <span id="subtick-wait-stat" class="text-lg sm:text-xl font-bold font-mono tabular-nums text-red-400">+6.2 ms</span>
+              </div>
+              <div class="px-3 sm:px-4 py-3">
+                <span class="text-xs sm:text-[11px] font-mono text-gray-400 block">연막 탄도 반응</span>
+                <span class="text-lg sm:text-xl font-bold font-mono text-white">Volumetric 3D</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              <!-- Smoke Canvas -->
+              <div class="lg:col-span-5 flex flex-col">
+                <div class="flex justify-between text-xs text-gray-400 mb-2">
+                  <span>캔버스 클릭 시 탄환 연막 관통</span>
+                  <span class="font-mono text-xs sm:text-[11px] text-[#38BDF8]">Volumetric</span>
+                </div>
+                <div class="relative h-[256px] rounded-lg overflow-hidden bg-[#07090D] border border-white/[0.07]">
+                  <canvas id="smokeCanvas" width="360" height="256" class="w-full h-full cursor-crosshair block"></canvas>
+                  <div class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded bg-black/65 text-xs sm:text-[11px] text-gray-300 pointer-events-none">
+                    탄환·폭발 시 연막이 흩어져 시야 확보
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subtick Switch & Graphic (Focused 7 cols) -->
+              <div class="lg:col-span-7 flex flex-col justify-between lg:border-l lg:border-white/[0.08] lg:pl-7">
+                <div>
+                  <div class="flex items-center justify-between gap-2 text-xs text-gray-300 mb-2">
+                    <span class="font-semibold text-white">서브틱 vs 64틱 판정 비교 스위치</span>
+                    <button id="subtick-test-btn" class="min-h-[44px] sm:min-h-0 px-2 sm:px-0 text-xs sm:text-[11px] font-mono text-[#F59E0B] hover:text-[#FBBF24] transition-colors">
+                      ⌖ 테스트 격발
+                    </button>
+                  </div>
+
+                  <div role="tablist" aria-label="네트워크 판정 방식 전환" class="grid grid-cols-3 gap-1 bg-black/40 p-1 rounded-md border border-white/[0.06] mb-2.5">
+                    <button id="btn-mode-compare" role="tab" aria-selected="true" class="min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs sm:text-[11px] font-mono font-semibold rounded bg-[#F59E0B] text-black transition-colors">
+                      동시 비교
+                    </button>
+                    <button id="btn-mode-subtick" role="tab" aria-selected="false" class="min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs sm:text-[11px] font-mono font-semibold rounded text-gray-400 hover:text-white transition-colors">
+                      Sub-Tick
+                    </button>
+                    <button id="btn-mode-64tick" role="tab" aria-selected="false" class="min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs sm:text-[11px] font-mono font-semibold rounded text-gray-400 hover:text-white transition-colors">
+                      64-Tick
+                    </button>
+                  </div>
+
+                  <div class="relative rounded-lg overflow-hidden h-[192px] bg-[#07090D] border border-white/[0.08] mb-2.5">
+                    <canvas id="subtickCanvas" width="540" height="192" class="w-full h-full cursor-pointer block" title="클릭하여 틱 사이 격발 시점 테스트"></canvas>
+                  </div>
+
+                  <div id="subtick-desc-box" class="text-xs leading-relaxed text-gray-300">
+                    같은 순간 클릭해도 <strong class="text-[#38BDF8]">Sub-Tick은 즉시 명중</strong>, <strong class="text-red-300">64-Tick은 다음 틱(+6.2ms) 대기 중 이동</strong>으로 빗나갑니다.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 mt-5 border-t border-white/[0.07] text-xs text-gray-500 flex justify-between">
+            <span>Valve Source 2 Physically Based Rendering</span>
+            <span id="subtick-footer-note" class="font-mono text-gray-400">Sub-Tick (0ms Wait) vs 64-Tick (+6.2ms Wait)</span>
+          </div>
+        </div>
+
+        <!-- Block 2: AK-47 3D Weapon Inspect Spotlight (Sketchfab WebGL 3D Model) -->
+        <div id="arsenal-maps" class="scroll-mt-20 lg:col-span-3 bg-[#121724] border border-white/[0.1] border-t-2 border-t-[#F59E0B] rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 pb-3.5 border-b border-white/[0.08] mb-4">
+              <div>
+                <div class="text-xs font-mono text-[#F59E0B] tracking-wide">02. 3D Weapon Spotlight · 핵심 무기</div>
+                <h3 class="text-2xl sm:text-[30px] font-bold font-display text-white tracking-tight mt-1 leading-tight">AK-47 실시간 3D 모델</h3>
+                <p class="text-xs sm:text-sm text-gray-300 mt-1.5">360° 인스펙트와 실전 헤드샷·반동 스펙을 확인하는 CS2 대표 라이플.</p>
+              </div>
+              <span class="text-xs sm:text-[11px] font-mono text-gray-400 shrink-0 mt-1">WebGL 360°</span>
+            </div>
+
+            <div class="w-full aspect-[16/10] rounded-lg overflow-hidden border border-white/[0.08] bg-[#07090D] mb-4">
+              <iframe
+                title="AK47 Counter Strike 2 - 3D Model"
+                src="https://sketchfab.com/models/f61d46a3eee048999306017d8dd476b6/embed?autostart=1&ui_theme=dark&dnt=1"
+                class="w-full h-full border-0"
+                allow="autoplay; fullscreen; xr-spatial-tracking"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] bg-[#0B0E16] border border-white/[0.07] rounded-lg">
+              <div class="px-3 py-2.5">
+                <span class="text-xs sm:text-[11px] text-gray-400 block">기본 피해</span>
+                <span class="text-base sm:text-lg text-[#F59E0B] font-bold tabular-nums font-mono">36 DMG</span>
+              </div>
+              <div class="px-3 py-2.5">
+                <span class="text-xs sm:text-[11px] text-gray-400 block">연사 속도</span>
+                <span class="text-base sm:text-lg text-white font-bold tabular-nums font-mono">600 RPM</span>
+              </div>
+              <div class="px-3 py-2.5">
+                <span class="text-xs sm:text-[11px] text-gray-400 block">구매 · 장탄</span>
+                <span class="text-base sm:text-lg text-white font-bold tabular-nums font-mono">$2,700</span>
+              </div>
+              <div class="px-3 py-2.5">
+                <span class="text-xs sm:text-[11px] text-gray-400 block">방탄 관통</span>
+                <span class="text-base sm:text-lg text-[#38BDF8] font-bold tabular-nums font-mono">77.5%</span>
+              </div>
+            </div>
+          </div>
+          <div class="pt-3 mt-4 border-t border-white/[0.07] text-xs text-gray-500 flex items-center justify-between">
+            <span>Sketchfab 3D (by blazitt) · 드래그 회전 · 휠 줌</span>
+            <a href="https://sketchfab.com/3d-models/ak47-counter-strike-2-f61d46a3eee048999306017d8dd476b6" target="_blank" rel="noreferrer" class="min-h-[44px] sm:min-h-0 inline-flex items-center text-gray-300 hover:text-[#F59E0B] transition-colors shrink-0">
+              원본 모델 ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Block 3: Official Tactical Map Radar Spotlight -->
+        <div class="lg:col-span-3 bg-[#121724] border border-white/[0.1] border-t-2 border-t-[#38BDF8] rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 pb-3.5 border-b border-white/[0.08] mb-4">
+              <div>
+                <div class="text-xs font-mono text-[#38BDF8] tracking-wide">03. Official Map Radar · 핵심 전술 맵</div>
+                <h3 class="text-2xl sm:text-[30px] font-bold font-display text-white tracking-tight mt-1 leading-tight">공식 맵 레이더 &amp; 콜아웃</h3>
+                <p class="text-xs sm:text-sm text-gray-300 mt-1.5">Active Duty 공식 1:1 미니맵 위 핵심 교전 지점과 포지션을 탐색합니다.</p>
+              </div>
+              <span class="text-xs sm:text-[11px] font-mono text-gray-400 shrink-0 mt-1">Active Duty</span>
+            </div>
+
+            <div class="grid grid-cols-3 divide-x divide-white/[0.08] bg-[#0B0E16] border border-white/[0.07] rounded-lg mb-3.5">
+              <div class="px-3 py-2">
+                <span class="text-xs sm:text-[10px] font-mono text-gray-400 block">지원 맵 풀</span>
+                <span class="text-sm sm:text-base font-bold font-mono text-white">4대 공식 맵</span>
+              </div>
+              <div class="px-3 py-2">
+                <span class="text-xs sm:text-[10px] font-mono text-gray-400 block">좌표 정밀도</span>
+                <span class="text-sm sm:text-base font-bold font-mono text-[#38BDF8]">1:1 레이더</span>
+              </div>
+              <div class="px-3 py-2">
+                <span class="text-xs sm:text-[10px] font-mono text-gray-400 block">선택 맵</span>
+                <span id="radar-selected-map-stat" class="text-sm sm:text-base font-bold font-mono text-[#F59E0B] truncate block">de_dust2 · 4핀</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1 bg-black/40 p-1 rounded-md mb-3">
+              <button onclick="selectMap('dust2')" class="map-tab min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-semibold rounded bg-[#1D2230] text-[#38BDF8]">DUST II</button>
+              <button onclick="selectMap('mirage')" class="map-tab min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-medium rounded text-gray-400 hover:text-white">MIRAGE</button>
+              <button onclick="selectMap('inferno')" class="map-tab min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-medium rounded text-gray-400 hover:text-white">INFERNO</button>
+              <button onclick="selectMap('nuke')" class="map-tab min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-medium rounded text-gray-400 hover:text-white">NUKE</button>
+            </div>
+
+            <div class="w-full rounded-lg bg-[#07090D] p-2.5 flex items-center justify-center border border-white/[0.06]">
+              <div class="relative w-full max-w-[292px] aspect-square overflow-hidden">
+                <img
+                  id="radar-map-img"
+                  src="./maps/de_dust2_radar.png"
+                  alt="CS2 Tactical Radar"
+                  class="w-full h-full object-contain select-none pointer-events-none"
+                />
+                <div id="radar-pins" class="absolute inset-0">
+                  <!-- Injected via JavaScript -->
+                </div>
+              </div>
+            </div>
+
+            <div id="radar-tip-box" class="mt-3 pt-3 border-t border-white/[0.07] text-xs">
+              <div class="text-white font-semibold mb-1">A Long</div>
+              <p class="text-gray-400 text-xs leading-relaxed">교전 거리 최장 구역, 초탄 헤드샷 유리</p>
+            </div>
+          </div>
+          <div class="pt-3 mt-4 border-t border-white/[0.07] text-xs sm:text-[11px] text-gray-500">
+            핀을 선택해 주요 교전 구역 포인트를 확인하세요.
+          </div>
+        </div>
+
+        <!-- Block 4: Compact Live Esports Hub (Real Liquipedia Integration) -->
+        <div id="esports-hub" class="scroll-mt-20 lg:col-span-2 bg-[#0B0E14] border border-white/[0.05] rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-2.5 border-b border-white/[0.06] mb-3">
+              <div>
+                <div class="text-xs sm:text-[10px] font-mono text-gray-500">04. Pro Esports</div>
+                <span id="esports-status-badge" class="text-sm sm:text-base font-semibold font-display text-gray-200 block">
+                  경기 일정 &amp; 결과
+                </span>
+              </div>
+              <button id="esports-refresh-btn" class="min-h-[44px] sm:min-h-0 px-2 sm:px-0 text-xs sm:text-[11px] text-gray-400 hover:text-white transition-colors">
+                ↻ 새로고침
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-1.5 mb-3">
+              <div class="grid grid-cols-2 gap-1 bg-black/40 p-0.5 rounded flex-1">
+                <button id="esports-tab-upcoming" class="min-h-[44px] sm:min-h-0 py-2.5 sm:py-1 text-xs sm:text-[11px] font-semibold rounded bg-[#1D2230] text-white">
+                  예정/진행
+                </button>
+                <button id="esports-tab-recent" class="min-h-[44px] sm:min-h-0 py-2.5 sm:py-1 text-xs sm:text-[11px] font-medium rounded text-gray-400 hover:text-white">
+                  최근 결과
+                </button>
+              </div>
+              <button id="esports-major-btn" class="min-h-[44px] sm:min-h-0 px-3 sm:px-2 py-2.5 sm:py-1 text-xs sm:text-[10px] font-mono rounded border bg-black/30 border-white/[0.08] text-gray-400 hover:text-white whitespace-nowrap">
+                Major
+              </button>
+            </div>
+
+            <div id="esports-featured" class="bg-black/35 p-2.5 rounded-lg mb-2.5 text-xs sm:text-[11px] text-gray-400 text-center">
+              Liquipedia 실시간 대진표 불러오는 중...
+            </div>
+
+            <div id="esports-list" class="divide-y divide-white/[0.05] max-h-40 sm:max-h-24 overflow-y-auto"></div>
+          </div>
+          <div class="pt-2.5 mt-3 border-t border-white/[0.06] text-xs sm:text-[11px] text-gray-500 flex items-center justify-between">
+            <span>Liquipedia CS2</span>
+            <a id="esports-source-link" href="https://liquipedia.net/counterstrike/Liquipedia:Matches" target="_blank" rel="noreferrer" class="min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center text-gray-400 hover:text-[#F59E0B] transition-colors">
+              원문 ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Block 5: Compact PC Specs & Hardware Checker -->
+        <div class="lg:col-span-2 bg-[#0B0E14] border border-white/[0.05] rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-2.5 border-b border-white/[0.06] mb-3">
+              <div>
+                <div class="text-xs sm:text-[10px] font-mono text-gray-500">05. Hardware Spec</div>
+                <h3 class="text-sm sm:text-base font-semibold font-display text-gray-200">프레임 &amp; 병목 진단</h3>
+              </div>
+              <span class="text-xs sm:text-[10px] font-mono text-gray-500">5v5 Real</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mb-3 text-xs sm:text-[11px]">
+              <div>
+                <label for="spec-cpu" class="text-gray-400 block mb-1">CPU</label>
+                <select id="spec-cpu" class="w-full min-h-[44px] sm:min-h-0 bg-[#090B10] border border-white/[0.09] rounded px-2 py-2 sm:p-1.5 text-white font-mono text-xs sm:text-[11px] outline-none focus:border-[#F59E0B]">
+                  <option value="i5_7th">Intel Core i5-7500 / 8400 (최소 사양)</option>
+                  <option value="i5_10th" selected>Intel Core i5-10400F (10세대)</option>
+                  <option value="r5_5600">AMD Ryzen 5 5600 / i5-12400F</option>
+                  <option value="i5_13th">Intel Core i5-13600K / Ryzen 5 7600</option>
+                  <option value="i7_14th">Intel Core i7-14700K</option>
+                  <option value="r7_x3d">AMD Ryzen 7 7800X3D / 9800X3D</option>
+                </select>
+              </div>
+              <div>
+                <label for="spec-gpu" class="text-gray-400 block mb-1">GPU</label>
+                <select id="spec-gpu" class="w-full min-h-[44px] sm:min-h-0 bg-[#090B10] border border-white/[0.09] rounded px-2 py-2 sm:p-1.5 text-white font-mono text-xs sm:text-[11px] outline-none focus:border-[#F59E0B]">
+                  <option value="gtx1060">NVIDIA GTX 1060 6GB</option>
+                  <option value="gtx1660s">NVIDIA GTX 1660 SUPER</option>
+                  <option value="rtx3060" selected>NVIDIA RTX 3060 12GB</option>
+                  <option value="rtx4060">NVIDIA RTX 4060 / 3070</option>
+                  <option value="rtx4070">NVIDIA RTX 4070 SUPER</option>
+                  <option value="rtx4080">NVIDIA RTX 4080 / 4090</option>
+                </select>
+              </div>
+              <div>
+                <label for="spec-ram" class="text-gray-400 block mb-1">RAM</label>
+                <select id="spec-ram" class="w-full min-h-[44px] sm:min-h-0 bg-[#090B10] border border-white/[0.09] rounded px-2 py-2 sm:p-1.5 text-white font-mono text-xs sm:text-[11px] outline-none focus:border-[#F59E0B]">
+                  <option value="8gb">8 GB 싱글</option>
+                  <option value="16gb" selected>16 GB 듀얼</option>
+                  <option value="32gb">32 GB 듀얼</option>
+                </select>
+              </div>
+              <div>
+                <label for="spec-preset" class="text-gray-400 block mb-1">해상도/옵션</label>
+                <select id="spec-preset" class="w-full min-h-[44px] sm:min-h-0 bg-[#090B10] border border-white/[0.09] rounded px-2 py-2 sm:p-1.5 text-white font-mono text-xs sm:text-[11px] outline-none focus:border-[#F59E0B]">
+                  <option value="1080p_high" selected>1080p High</option>
+                  <option value="1080p_low">1080p Low 경쟁</option>
+                  <option value="1440p_high">1440p QHD High</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-black/35 p-3 rounded-lg">
+              <div class="flex justify-between text-xs sm:text-[11px] text-gray-400 mb-1">
+                <span>실전 평균 프레임</span>
+                <span id="spec-monitor-tier" class="text-[#F59E0B] font-mono font-semibold">120Hz 권장</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <div class="text-2xl font-bold font-display text-white tabular-nums">
+                  ~<span id="spec-fps">120</span> <span class="text-xs font-normal text-gray-400">FPS</span>
+                </div>
+                <div class="text-xs sm:text-[11px] font-mono text-gray-400 tabular-nums">
+                  1% Low <span id="spec-low1" class="text-gray-200 font-semibold">~82</span>
+                </div>
+              </div>
+              <div class="mt-1.5 pt-1.5 border-t border-white/[0.06] text-xs sm:text-[10px] text-gray-400 truncate">
+                병목: <span id="spec-bottleneck" class="text-gray-300">CPU 제한 (i5-10400F 기준 5v5 교전 상한)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2.5 mt-3 border-t border-white/[0.06]">
+            <a href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noreferrer" class="w-full min-h-[44px] sm:min-h-0 py-2.5 sm:py-2 bg-[#F59E0B]/15 hover:bg-[#F59E0B]/25 border border-[#F59E0B]/35 text-[#F59E0B] font-semibold text-xs sm:text-[11px] rounded flex items-center justify-center gap-1.5 transition-colors">
+              Steam 무료 플레이
+            </a>
+          </div>
+        </div>
+
+        <!-- Block 6: Compact Real Valve Release Notes Hub -->
+        <div class="md:col-span-2 lg:col-span-2 bg-[#0B0E14] border border-white/[0.05] rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-2.5 border-b border-white/[0.06] mb-3">
+              <div>
+                <div class="text-xs sm:text-[10px] font-mono text-gray-500">06. Official Updates</div>
+                <h3 class="text-sm sm:text-base font-semibold font-display text-gray-200">공식 패치노트</h3>
+              </div>
+              <span id="patch-latest-date" class="text-xs sm:text-[10px] font-mono text-gray-500">Steam</span>
+            </div>
+
+            <div id="patch-notes-list" class="divide-y divide-white/[0.06]">
+              <div class="py-5 text-xs sm:text-[11px] text-gray-400 text-center">
+                패치노트 동기화 중...
+              </div>
+            </div>
+          </div>
+          <div class="pt-2.5 mt-3 border-t border-white/[0.06] text-xs sm:text-[11px] text-gray-500 flex justify-between">
+            <span>Steam App 730</span>
+            <span class="text-gray-500">Official</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: 2D AK-47 AIM TRAINER (Grid Flick & Spray Tracer) -->
+  <section id="aim-lab" class="scroll-mt-16 w-full bg-[#090B10] text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.08]">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-6 border-b border-white/[0.08] gap-4">
+        <div>
+          <div class="text-xs font-mono text-[#F59E0B] mb-2">
+            Interactive Aim Engine
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight font-display text-white">
+            AK-47 2D 에임 트레이너
+          </h2>
+          <p class="text-sm text-gray-400 mt-1.5 max-w-2xl">
+            초탄 반응 속도를 측정하는 Grid Flick(기본 10초)과 AK-47 30발 T자형 반동 보정 트레이서를 브라우저에서 즉시 훈련할 수 있습니다.
+          </p>
+        </div>
+
+        <!-- Mode Select Tabs -->
+        <div class="flex items-center bg-[#10131B] p-1 rounded-md border border-white/[0.08] shrink-0">
+          <button id="tab-mode-flick" class="min-h-[44px] sm:min-h-0 px-3.5 py-2.5 sm:py-2 text-xs font-semibold rounded bg-[#F59E0B] text-black">
+            Grid Flick
+          </button>
+          <button id="tab-mode-spray" class="min-h-[44px] sm:min-h-0 px-3.5 py-2.5 sm:py-2 text-xs font-semibold rounded text-gray-400 hover:text-white">
+            Spray Tracer (30발)
+          </button>
+        </div>
+      </div>
+
+      <!-- Unified Workstation Container -->
+      <div class="bg-[#10131B] border border-white/[0.08] rounded-xl overflow-hidden">
+        <!-- Tactical Controls Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/[0.07] border-b border-white/[0.07]">
+          <div class="p-3.5">
+            <label class="text-xs sm:text-[11px] font-mono text-gray-400 block mb-2">맵 배경 테마</label>
+            <div class="grid grid-cols-4 gap-1">
+              <button onclick="setAimMap('dust2')" class="aim-map-btn min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs sm:text-[11px] font-semibold rounded bg-[#F59E0B]/20 text-[#F59E0B]">Dust II</button>
+              <button onclick="setAimMap('mirage')" class="aim-map-btn min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs sm:text-[11px] font-medium rounded bg-black/30 text-gray-400">Mirage</button>
+              <button onclick="setAimMap('inferno')" class="aim-map-btn min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs sm:text-[11px] font-medium rounded bg-black/30 text-gray-400">Inferno</button>
+              <button onclick="setAimMap('nuke')" class="aim-map-btn min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs sm:text-[11px] font-medium rounded bg-black/30 text-gray-400">Nuke</button>
+            </div>
+          </div>
+
+          <div class="p-3.5">
+            <div class="flex justify-between text-xs sm:text-[11px] font-mono text-gray-400 mb-2">
+              <span>조준선</span>
+              <span id="crosshair-status" class="text-gray-500">일반 커서</span>
+            </div>
+            <button id="toggle-crosshair-btn" class="w-full min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-medium rounded bg-black/30 text-gray-300 hover:text-white transition-colors">
+              십자가 조준선 켜기
+            </button>
+          </div>
+
+          <div id="flick-time-box" class="p-3.5">
+            <label class="text-xs sm:text-[11px] font-mono text-gray-400 block mb-2">제한 시간</label>
+            <div class="flex gap-1.5">
+              <button onclick="setTimeLimit(10)" class="time-btn flex-1 min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-mono rounded bg-[#F59E0B]/20 text-[#F59E0B] font-semibold">10초(기본)</button>
+              <button onclick="setTimeLimit(30)" class="time-btn flex-1 min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-mono rounded bg-black/30 text-gray-400">30초</button>
+              <button onclick="setTimeLimit(60)" class="time-btn flex-1 min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-mono rounded bg-black/30 text-gray-400">60초</button>
+            </div>
+          </div>
+          <div id="spray-guide-box" class="p-3.5 hidden">
+            <label class="text-xs sm:text-[11px] font-mono text-gray-400 block mb-2">반동 가이드 라인</label>
+            <div class="flex gap-1.5">
+              <button id="toggle-spray-guide" class="flex-1 min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-medium rounded bg-[#38BDF8]/15 text-[#38BDF8]">
+                가이드 ON (역보정 선)
+              </button>
+              <button id="btn-spray-view-report" class="hidden min-h-[44px] sm:min-h-0 px-2.5 py-2 sm:py-1.5 text-xs font-semibold rounded bg-[#F59E0B]/20 border border-[#F59E0B]/40 text-[#F59E0B] hover:bg-[#F59E0B]/30 transition-colors whitespace-nowrap">
+                결과지 보기
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3.5 flex items-center">
+            <button id="aim-action-btn" class="w-full min-h-[44px] sm:min-h-0 py-3 sm:py-2.5 px-4 font-semibold text-xs rounded-md bg-[#F59E0B] hover:bg-[#D97706] text-black transition-colors">
+              Grid Flick 시작 (10초)
+            </button>
+          </div>
+        </div>
+
+        <!-- Docked Real-Time Telemetry HUD -->
+        <div id="aim-hud" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 divide-x divide-white/[0.06] bg-[#0B0D14] border-b border-white/[0.07] font-mono tabular-nums">
+          <div class="px-4 py-3">
+            <span class="text-xs sm:text-[11px] text-gray-500 block">남은 시간</span>
+            <span id="hud-timer" class="text-xl font-bold text-white">10s</span>
+          </div>
+          <div class="px-4 py-3">
+            <span class="text-xs sm:text-[11px] text-gray-500 block">명중률</span>
+            <span id="hud-accuracy" class="text-xl font-bold text-[#F59E0B]">0%</span>
+          </div>
+          <div class="px-4 py-3">
+            <span class="text-xs sm:text-[11px] text-gray-500 block">초당 타격 (KPS)</span>
+            <span id="hud-kps" class="text-xl font-bold text-[#38BDF8]">0.00</span>
+          </div>
+          <div class="px-4 py-3">
+            <span class="text-xs sm:text-[11px] text-gray-500 block">평균 반응속도</span>
+            <span id="hud-reaction" class="text-xl font-bold text-white">0 ms</span>
+          </div>
+          <div class="px-4 py-3">
+            <span class="text-xs sm:text-[11px] text-gray-500 block">헤드샷 콤보</span>
+            <span id="hud-combo" class="text-xl font-bold text-white">0x</span>
+          </div>
+          <div class="px-4 py-3">
+            <span class="text-xs sm:text-[11px] text-gray-500 block">총점</span>
+            <span id="hud-score" class="text-xl font-bold text-white">0</span>
+          </div>
+        </div>
+
+        <!-- Canvas Viewport -->
+        <div class="relative w-full bg-black">
+          <canvas id="aimCanvas" width="900" height="520" class="w-full h-[450px] sm:h-[520px] block select-none cursor-default"></canvas>
+
+          <!-- Start Overlay -->
+          <div id="flick-start-overlay" class="absolute inset-0 bg-[#090B10]/70 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+            <h3 class="text-2xl font-bold font-display text-white mb-2">AK-47 Grid Flick</h3>
+            <p class="text-sm text-gray-300 max-w-md mb-6 leading-relaxed">
+              캔버스 내 타겟을 정확한 커서 위치로 클릭해 격파하세요. 완료 시 이미지로 저장 및 공유할 수 있는 사격 결과지가 생성됩니다.
+            </p>
+            <button onclick="startFlick()" class="min-h-[44px] px-7 py-3 bg-[#F59E0B] hover:bg-[#D97706] text-black font-semibold text-sm rounded-md transition-colors">
+              훈련 시작
+            </button>
+          </div>
+
+          <!-- Shareable & Downloadable PNG Result Sheet Overlay -->
+          <div id="flick-result-overlay" class="absolute inset-0 bg-[#090B10]/92 backdrop-blur-md hidden flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto">
+            <div class="bg-[#10131B] border border-white/[0.12] rounded-xl p-4 sm:p-5 max-w-xl w-full shadow-2xl">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <span id="report-modal-title" class="text-xs font-mono text-gray-300">🏆 AK-47 GRID FLICK 사격 결과지</span>
+                <button id="report-close-btn" class="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center text-gray-400 hover:text-white text-xs font-mono px-2 py-0.5 rounded">✕</button>
+              </div>
+
+              <div class="w-full aspect-[16/9] rounded-lg overflow-hidden border border-white/[0.1] bg-[#07090D] mb-3">
+                <img id="aim-report-img" src="" alt="CS2 AK-47 사격 결과지" class="w-full h-full object-contain block" />
+              </div>
+
+              <div id="report-share-feedback" class="hidden mb-3 px-3 py-1.5 rounded bg-[#38BDF8]/12 border border-[#38BDF8]/30 text-[#38BDF8] text-xs font-medium text-center"></div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button id="btn-report-download" class="min-h-[44px] sm:min-h-0 py-2.5 px-3 bg-[#F59E0B] hover:bg-[#D97706] text-black font-semibold rounded-md text-xs transition-colors">
+                  ⬇ 이미지 저장
+                </button>
+                <button id="btn-report-share" class="min-h-[44px] sm:min-h-0 py-2.5 px-3 bg-[#38BDF8] hover:bg-[#0EA5E9] text-black font-semibold rounded-md text-xs transition-colors">
+                  ↗ 공유 / 복사
+                </button>
+                <button id="btn-report-retry" class="min-h-[44px] sm:min-h-0 py-2.5 px-3 bg-white/[0.08] hover:bg-white/[0.14] text-white font-semibold rounded-md text-xs transition-colors">
+                  ↻ 다시 도전
+                </button>
+                <button id="btn-report-switch" class="min-h-[44px] sm:min-h-0 py-2.5 px-3 bg-white/[0.05] hover:bg-white/[0.1] text-gray-200 font-semibold rounded-md text-xs transition-colors">
+                  스프레이 연습
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+        <span>Web Audio API 실시간 합성 사운드 적용</span>
+        <span class="font-mono">1:1 Canvas Pointer Sync</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Credits & Sources -->
+  <section id="credits" class="scroll-mt-16 w-full bg-[#0A0D14] border-t border-white/[0.08] py-14 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/[0.08] mb-8">
+        <div>
+          <div class="text-xs font-mono text-[#38BDF8] mb-1.5">
+            Project Credits &amp; Attribution
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold font-display text-white tracking-tight">
+            Credits · 출처 및 제작 기여
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-gray-400 max-w-md leading-relaxed">
+          본 사이트는 개인 학습·포트폴리오 목적의 비공식 팬 메이드 프로젝트이며, 사용된 리소스와 역할 분담을 투명하게 표기합니다.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="bg-[#10131B] border border-white/[0.08] rounded-xl p-5 sm:p-6">
+          <div class="text-xs font-mono text-[#38BDF8] mb-2">01. 리소스 · 배경 · 사운드 출처</div>
+          <h3 class="text-lg font-bold font-display text-white mb-3">배경 이미지 &amp; 합성 오디오</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 leading-relaxed">
+            <li><strong class="text-white">히어로 배경 이미지:</strong> Source 2 전술 아레나 콘셉트로 AI 생성한 오리지널 팬 아트 일러스트 (외부 사진 도용 없음)</li>
+            <li><strong class="text-white">총기·타격 사운드:</strong> Web Audio API 오실레이터 및 노이즈 필터로 실시간 합성한 프로시저럴 사운드 (외부 음원 파일 미사용)</li>
+            <li><strong class="text-white">3D · 맵 · 실시간 피드:</strong> Sketchfab AK-47 3D 모델(제작: blazitt), CS2 공식 Active Duty 레이더, Liquipedia 대진표 및 Steam App 730 뉴스 API</li>
+          </ul>
+        </div>
+
+        <div class="bg-[#10131B] border border-white/[0.08] rounded-xl p-5 sm:p-6">
+          <div class="text-xs font-mono text-[#F59E0B] mb-2">02. AI가 한 일</div>
+          <h3 class="text-lg font-bold font-display text-white mb-3">구현 · 시뮬레이션 · API 연동</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 leading-relaxed">
+            <li><strong class="text-white">프론트엔드 &amp; 벤토 UI 개발:</strong> 다크 옵시디언 테마 기반의 반응형 컴포넌트와 단일 HTML 프로토타입 코드 작성</li>
+            <li><strong class="text-white">인터랙티브 Canvas 엔진:</strong> 서브틱 vs 64틱 비교 시각화, 탄환 관통 연막탄, 2D Grid Flick · 30발 반동 트레이너 및 PNG 결과지 생성 구현</li>
+            <li><strong class="text-white">오디오·실시간 데이터 파이프라인:</strong> Web Audio API 격발음 합성 엔진과 Liquipedia · Steam 패치노트 프록시 연동</li>
+          </ul>
+        </div>
+
+        <div class="bg-[#10131B] border border-white/[0.08] rounded-xl p-5 sm:p-6">
+          <div class="text-xs font-mono text-gray-200 mb-2">03. 내가 한 일 (Creator)</div>
+          <h3 class="text-lg font-bold font-display text-white mb-3">서비스 기획 · 디자인 피드백 · 검수</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 leading-relaxed">
+            <li><strong class="text-white">서비스 기획 &amp; 기능 구성:</strong> CS2 핵심 3대 체험(서브틱·AK-47 3D·공식 맵)과 에임 훈련·PNG 결과지 저장 흐름 설계</li>
+            <li><strong class="text-white">디자인 및 사용성 피드백:</strong> 핵심 모듈 타이포그래피 강조, 모바일 히어로 어두운 오버레이 보강, 12px 이상 텍스트·큰 터치 영역 개선 요청</li>
+            <li><strong class="text-white">실전 테스트 &amp; 최종 검수:</strong> 사양별 프레임 계산, Grid Flick 과녁·탄착점 결과지 렌더링 정합성 및 전체 화면 최종 검증</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiet Footer -->
+  <footer class="w-full bg-[#07090D] border-t border-white/[0.06] py-10 px-4 sm:px-6 lg:px-8 text-gray-400 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+        <span class="font-display text-base font-bold text-white tracking-tight shrink-0">Counter-Strike 2</span>
+        <span class="hidden sm:inline text-gray-700">·</span>
+        <div class="space-y-1">
+          <p class="text-xs text-gray-400">© Valve Corporation. Valve, Counter-Strike, Source 2 are trademarks of Valve Corporation.</p>
+          <p class="text-xs text-gray-300 font-medium">팬 메이드 프로젝트 · 공식 아님 (본 사이트는 Valve Corporation의 공식 사이트가 아닙니다.)</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs text-gray-300">
+        <a href="#credits" class="min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center hover:text-[#38BDF8] transition-colors">Credits</a>
+        <a href="https://www.counter-strike.net/" target="_blank" rel="noreferrer" class="min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center hover:text-white transition-colors">공식 사이트</a>
+        <a href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noreferrer" class="min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center hover:text-white transition-colors">Steam 상점</a>
+        <a href="#aim-lab" class="min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center hover:text-[#F59E0B] transition-colors">에임 훈련소</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Complete Embedded JavaScript Engine -->
+  <script>
+    /* ==========================================================================
+       1. WEB AUDIO API PROCEDURAL SOUND SYNTHESIZER
+       ========================================================================== */
+    class CS2SoundSynthesizer {
+      constructor() {
+        this.ctx = null;
+        this.isMuted = false;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContextClass();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+      playAK47() {
+        if (this.isMuted) return;
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          // Sub-bass thump
+          const osc = this.ctx.createOscillator();
+          const oscGain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(32, now + 0.16);
+          oscGain.gain.setValueAtTime(0.8, now);
+          oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(oscGain);
+          oscGain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.23);
+
+          // Gunpowder noise burst
+          const bufferSize = this.ctx.sampleRate * 0.22;
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.038));
+          }
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1100, now);
+          filter.frequency.exponentialRampToValueAtTime(320, now + 0.18);
+          filter.Q.setValueAtTime(1.8, now);
+          const noiseGain = this.ctx.createGain();
+          noiseGain.gain.setValueAtTime(0.95, now);
+          noiseGain.gain.exponentialRampToValueAtTime(0.002, now + 0.24);
+          noise.connect(filter);
+          filter.connect(noiseGain);
+          noiseGain.connect(this.ctx.destination);
+          noise.start(now);
+        } catch(e) {}
+      }
+      playDink() {
+        if (this.isMuted) return;
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const ping = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          ping.type = 'sine';
+          ping.frequency.setValueAtTime(3200, now);
+          ping.frequency.exponentialRampToValueAtTime(2800, now + 0.32);
+          gain.gain.setValueAtTime(0.75, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          ping.connect(gain);
+          gain.connect(this.ctx.destination);
+          ping.start(now);
+          ping.stop(now + 0.33);
+        } catch(e) {}
+      }
+      playBodyHit() {
+        if (this.isMuted) return;
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(130, now);
+          osc.frequency.exponentialRampToValueAtTime(45, now + 0.1);
+          gain.gain.setValueAtTime(0.5, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } catch(e) {}
+      }
+    }
+    const sound = new CS2SoundSynthesizer();
+
+    // Global sound toggle
+    const soundBtn = document.getElementById('global-sound-toggle');
+    soundBtn.addEventListener('click', () => {
+      sound.isMuted = !sound.isMuted;
+      soundBtn.textContent = sound.isMuted ? '🔇 사운드 OFF' : '🔊 사운드 ON';
+    });
+
+
+
+    // Fire sound on clicking hero
+    document.getElementById('hero').addEventListener('click', (e) => {
+      if (e.target.tagName !== 'A' && e.target.tagName !== 'BUTTON') {
+        sound.playAK47();
+      }
+    });
+
+    /* ==========================================================================
+       2. BENTO GRID: DYNAMIC SMOKE & INTERACTIVE MODULES
+       ========================================================================== */
+    const smokeCanvas = document.getElementById('smokeCanvas');
+    const smokeCtx = smokeCanvas.getContext('2d');
+    const smokeHoles = [];
+    const smokeSize = { width: 360, height: 256, dpr: 1 };
+
+    function syncSmokeCanvasSize() {
+      const rect = smokeCanvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      smokeSize.width = Math.round(rect.width);
+      smokeSize.height = Math.round(rect.height);
+      smokeSize.dpr = dpr;
+      smokeCanvas.width = Math.round(smokeSize.width * dpr);
+      smokeCanvas.height = Math.round(smokeSize.height * dpr);
+    }
+    syncSmokeCanvasSize();
+    new ResizeObserver(syncSmokeCanvasSize).observe(smokeCanvas);
+
+    function renderSmoke() {
+      const { width: w, height: h, dpr } = smokeSize;
+      smokeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      smokeCtx.fillStyle = '#0B0E14';
+      smokeCtx.fillRect(0, 0, w, h);
+
+      // Target behind smoke
+      smokeCtx.fillStyle = '#FF9900';
+      smokeCtx.beginPath();
+      smokeCtx.arc(w/2, h/2 - 10, 16, 0, Math.PI * 2);
+      smokeCtx.fill();
+      smokeCtx.fillRect(w/2 - 10, h/2 + 8, 20, 35);
+
+      // Smoke Cloud Layer
+      smokeCtx.save();
+      smokeCtx.fillStyle = 'rgba(75, 85, 105, 0.94)';
+      smokeCtx.fillRect(0, 0, w, h);
+
+      smokeCtx.globalCompositeOperation = 'destination-out';
+      for (let i = smokeHoles.length - 1; i >= 0; i--) {
+        const hole = smokeHoles[i];
+        smokeCtx.beginPath();
+        smokeCtx.arc(hole.x, hole.y, hole.radius, 0, Math.PI * 2);
+        smokeCtx.fillStyle = `rgba(0,0,0,${hole.life})`;
+        smokeCtx.fill();
+        hole.life -= 0.015;
+        if (hole.life <= 0) smokeHoles.splice(i, 1);
+      }
+      smokeCtx.restore();
+      requestAnimationFrame(renderSmoke);
+    }
+    requestAnimationFrame(renderSmoke);
+
+    smokeCanvas.addEventListener('click', (e) => {
+      const rect = smokeCanvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * smokeSize.width;
+      const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * smokeSize.height;
+      smokeHoles.push({
+        x,
+        y,
+        radius: 38,
+        life: 1.2
+      });
+      sound.playAK47();
+    });
+
+    document.getElementById('btn-smoke-grenade').addEventListener('click', () => {
+      smokeHoles.push({
+        x: smokeSize.width / 2,
+        y: smokeSize.height / 2,
+        radius: 110,
+        life: 1.8
+      });
+      sound.playAK47();
+    });
+
+    // Sub-Tick vs 64-Tick Dual-Track Moving Target Comparison
+    let subtickMode = 'compare';
+    let subtickOffsetMs = 9.4;
+    let subtickCycleStart = performance.now();
+    let subtickFlash = 0;
+    const subtickCanvas = document.getElementById('subtickCanvas');
+    const subtickCtx = subtickCanvas.getContext('2d');
+    const subtickSize = { width: 540, height: 192, dpr: 1 };
+
+    function syncSubtickCanvasSize() {
+      const rect = subtickCanvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      subtickSize.width = Math.round(rect.width);
+      subtickSize.height = Math.round(rect.height);
+      subtickSize.dpr = dpr;
+      subtickCanvas.width = Math.round(subtickSize.width * dpr);
+      subtickCanvas.height = Math.round(subtickSize.height * dpr);
+    }
+    syncSubtickCanvasSize();
+    new ResizeObserver(syncSubtickCanvasSize).observe(subtickCanvas);
+
+    const btnCompare = document.getElementById('btn-mode-compare');
+    const btnSubtick = document.getElementById('btn-mode-subtick');
+    const btn64Tick = document.getElementById('btn-mode-64tick');
+    const subBox = document.getElementById('subtick-desc-box');
+    const subFooter = document.getElementById('subtick-footer-note');
+
+    function updateSubtickUi() {
+      const delayMs = (15.625 - subtickOffsetMs).toFixed(1);
+      const waitStatEl = document.getElementById('subtick-wait-stat');
+      if (waitStatEl) waitStatEl.textContent = `+${delayMs} ms`;
+      const baseInactive = 'min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs sm:text-[11px] font-mono font-semibold rounded text-gray-400 hover:text-white transition-colors';
+      btnCompare.className = subtickMode === 'compare'
+        ? 'min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs sm:text-[11px] font-mono font-semibold rounded bg-[#F59E0B] text-black transition-colors'
+        : baseInactive;
+      btnSubtick.className = subtickMode === 'subtick'
+        ? 'min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs sm:text-[11px] font-mono font-semibold rounded bg-[#38BDF8] text-black transition-colors'
+        : baseInactive;
+      btn64Tick.className = subtickMode === '64tick'
+        ? 'min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs sm:text-[11px] font-mono font-semibold rounded bg-red-500/85 text-white transition-colors'
+        : baseInactive;
+
+      btnCompare.setAttribute('aria-selected', subtickMode === 'compare' ? 'true' : 'false');
+      btnSubtick.setAttribute('aria-selected', subtickMode === 'subtick' ? 'true' : 'false');
+      btn64Tick.setAttribute('aria-selected', subtickMode === '64tick' ? 'true' : 'false');
+
+      if (subtickMode === 'compare') {
+        subBox.className = 'text-xs leading-relaxed text-gray-300';
+        subBox.innerHTML = `같은 순간 클릭해도 <strong class="text-[#38BDF8]">Sub-Tick은 즉시 명중</strong>, <strong class="text-red-300">64-Tick은 다음 틱(+${delayMs}ms) 대기 중 이동</strong>으로 빗나갑니다.`;
+        subFooter.textContent = `Sub-Tick (0ms Wait) vs 64-Tick (+${delayMs}ms Wait)`;
+      } else if (subtickMode === 'subtick') {
+        subBox.className = 'text-xs leading-relaxed text-gray-300';
+        subBox.innerHTML = `틱 경계(<span class="font-mono text-gray-400">15.6ms</span>)를 기다리지 않고 <strong class="text-white">클릭 타임스탬프(+${subtickOffsetMs.toFixed(1)}ms)</strong> 그대로 명중 판정합니다.`;
+        subFooter.textContent = '0.0ms Tick Wait · Exact Timestamp';
+      } else {
+        subBox.className = 'text-xs leading-relaxed text-gray-400';
+        subBox.innerHTML = `다음 서버 틱까지 <strong class="text-red-300">+${delayMs}ms 대기</strong>하는 동안 적이 이동해 조준점 뒤로 빗나갑니다.`;
+        subFooter.textContent = '15.6ms Fixed Tick Interval';
+      }
+    }
+
+    btnCompare.addEventListener('click', () => { subtickMode = 'compare'; updateSubtickUi(); });
+    btnSubtick.addEventListener('click', () => { subtickMode = 'subtick'; updateSubtickUi(); });
+    btn64Tick.addEventListener('click', () => { subtickMode = '64tick'; updateSubtickUi(); });
+
+    function fireSubtickTest() {
+      subtickOffsetMs = Number((3.6 + Math.random() * 8.6).toFixed(1));
+      subtickCycleStart = performance.now() - 3200 * 0.36;
+      subtickFlash = 1;
+      updateSubtickUi();
+      sound.playAK47();
+    }
+    document.getElementById('subtick-test-btn').addEventListener('click', fireSubtickTest);
+    subtickCanvas.addEventListener('click', fireSubtickTest);
+
+    function drawSubtickHead(x, y, radius, fill, stroke, dashed = false, lineWidth = 1.6) {
+      subtickCtx.save();
+      if (dashed) subtickCtx.setLineDash([3, 3]);
+      subtickCtx.beginPath();
+      subtickCtx.arc(x, y, radius, 0, Math.PI * 2);
+      subtickCtx.fillStyle = fill;
+      subtickCtx.fill();
+      subtickCtx.strokeStyle = stroke;
+      subtickCtx.lineWidth = lineWidth;
+      subtickCtx.stroke();
+      subtickCtx.restore();
+    }
+
+    function drawSubtickCrosshair(x, y, color) {
+      subtickCtx.save();
+      subtickCtx.strokeStyle = color;
+      subtickCtx.lineWidth = 1.5;
+      const gap = 3;
+      const arm = 7;
+      subtickCtx.beginPath();
+      subtickCtx.moveTo(x - arm, y);
+      subtickCtx.lineTo(x - gap, y);
+      subtickCtx.moveTo(x + gap, y);
+      subtickCtx.lineTo(x + arm, y);
+      subtickCtx.moveTo(x, y - arm);
+      subtickCtx.lineTo(x, y - gap);
+      subtickCtx.moveTo(x, y + gap);
+      subtickCtx.lineTo(x, y + arm);
+      subtickCtx.stroke();
+      subtickCtx.restore();
+    }
+
+    const LOOP_MS = 3200;
+    function renderSubtickGraphic(now) {
+      const { width: w, height: h, dpr } = subtickSize;
+      subtickCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      subtickCtx.fillStyle = '#07090D';
+      subtickCtx.fillRect(0, 0, w, h);
+
+      const padX = 20;
+      const laneW = Math.max(140, w - padX * 2);
+      const tickCount = 3;
+      const tickSpacing = laneW / tickCount;
+      const lane1Y = 52;
+      const lane2Y = 108;
+      const axisY = h - 24;
+
+      const clickRatioInTick = Math.min(0.84, Math.max(0.2, subtickOffsetMs / 15.625));
+      const delayMs = Number((15.625 - subtickOffsetMs).toFixed(1));
+      const clickProgress = (1 + clickRatioInTick) / tickCount;
+      const nextTickProgress = 2 / tickCount;
+
+      const clickX = padX + laneW * clickProgress;
+      const nextTickX = padX + laneW * nextTickProgress;
+
+      const elapsed = (now - subtickCycleStart) % LOOP_MS;
+      const phase = elapsed / LOOP_MS;
+      const shotTriggered = phase >= 0.36;
+      const approachP = Math.min(1, phase / 0.36);
+
+      const liveX = padX + laneW * (0.06 + approachP * (clickProgress - 0.06));
+      const waitProgress = shotTriggered ? Math.min(1, (phase - 0.36) / 0.14) : 0;
+      const delayedX = clickX + (nextTickX - clickX) * waitProgress;
+
+      for (let i = 0; i <= tickCount; i++) {
+        const tx = padX + tickSpacing * i;
+        const isNextTick = i === 2 && shotTriggered;
+        subtickCtx.strokeStyle = isNextTick ? 'rgba(239, 68, 68, 0.55)' : 'rgba(255, 255, 255, 0.08)';
+        subtickCtx.lineWidth = isNextTick ? 1.5 : 1;
+        subtickCtx.beginPath();
+        subtickCtx.moveTo(tx, 24);
+        subtickCtx.lineTo(tx, axisY);
+        subtickCtx.stroke();
+
+        subtickCtx.font = '10px "JetBrains Mono", monospace';
+        subtickCtx.textAlign = 'center';
+        subtickCtx.fillStyle = isNextTick ? '#F87171' : '#6B7280';
+        subtickCtx.fillText(`${(i * 15.6).toFixed(1)}ms`, tx, axisY + 14);
+      }
+
+      subtickCtx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+      subtickCtx.lineWidth = 1;
+      subtickCtx.beginPath();
+      subtickCtx.moveTo(padX, (lane1Y + lane2Y) / 2);
+      subtickCtx.lineTo(w - padX, (lane1Y + lane2Y) / 2);
+      subtickCtx.stroke();
+
+      const subtickAlpha = subtickMode === '64tick' ? 0.25 : 1;
+      const legacyAlpha = subtickMode === 'subtick' ? 0.25 : 1;
+
+      subtickCtx.save();
+      subtickCtx.globalAlpha = subtickAlpha;
+      subtickCtx.strokeStyle = 'rgba(56, 189, 248, 0.15)';
+      subtickCtx.beginPath();
+      subtickCtx.moveTo(padX, lane1Y);
+      subtickCtx.lineTo(w - padX, lane1Y);
+      subtickCtx.stroke();
+
+      subtickCtx.font = '600 10px "JetBrains Mono", monospace';
+      subtickCtx.textAlign = 'left';
+      subtickCtx.fillStyle = '#38BDF8';
+      subtickCtx.fillText('CS2 SUB-TICK · 즉시 타임스탬프 판정', padX, 18);
+
+      const subX = shotTriggered ? clickX : liveX;
+      drawSubtickHead(
+        subX,
+        lane1Y,
+        10,
+        shotTriggered ? 'rgba(56, 189, 248, 0.28)' : 'rgba(255, 255, 255, 0.1)',
+        shotTriggered ? '#38BDF8' : 'rgba(255, 255, 255, 0.45)'
+      );
+      drawSubtickCrosshair(subX, lane1Y, '#F59E0B');
+
+      if (shotTriggered) {
+        subtickCtx.beginPath();
+        subtickCtx.arc(clickX, lane1Y, 3.8, 0, Math.PI * 2);
+        subtickCtx.fillStyle = '#F59E0B';
+        subtickCtx.fill();
+
+        subtickCtx.font = '700 10px "JetBrains Mono", monospace';
+        subtickCtx.textAlign = 'left';
+        subtickCtx.fillStyle = '#38BDF8';
+        subtickCtx.fillText(`HIT! +${subtickOffsetMs.toFixed(1)}ms`, Math.min(w - 92, clickX + 14), lane1Y + 3.5);
+      }
+      subtickCtx.restore();
+
+      subtickCtx.save();
+      subtickCtx.globalAlpha = legacyAlpha;
+      subtickCtx.strokeStyle = 'rgba(239, 68, 68, 0.15)';
+      subtickCtx.beginPath();
+      subtickCtx.moveTo(padX, lane2Y);
+      subtickCtx.lineTo(w - padX, lane2Y);
+      subtickCtx.stroke();
+
+      subtickCtx.font = '600 10px "JetBrains Mono", monospace';
+      subtickCtx.textAlign = 'left';
+      subtickCtx.fillStyle = '#F87171';
+      subtickCtx.fillText('LEGACY 64-TICK · 다음 서버 틱까지 대기', padX, 82);
+
+      if (!shotTriggered) {
+        drawSubtickHead(liveX, lane2Y, 10, 'rgba(255, 255, 255, 0.1)', 'rgba(255, 255, 255, 0.45)');
+        drawSubtickCrosshair(liveX, lane2Y, '#F59E0B');
+      } else {
+        drawSubtickHead(clickX, lane2Y, 10, 'rgba(245, 158, 11, 0.06)', 'rgba(245, 158, 11, 0.55)', true, 1.2);
+        drawSubtickCrosshair(clickX, lane2Y, 'rgba(245, 158, 11, 0.6)');
+
+        subtickCtx.strokeStyle = '#EF4444';
+        subtickCtx.lineWidth = 1.5;
+        subtickCtx.beginPath();
+        subtickCtx.moveTo(clickX + 4, lane2Y);
+        subtickCtx.lineTo(Math.max(clickX + 5, delayedX - 11), lane2Y);
+        subtickCtx.stroke();
+
+        drawSubtickHead(delayedX, lane2Y, 10, 'rgba(239, 68, 68, 0.24)', '#EF4444');
+
+        subtickCtx.strokeStyle = '#EF4444';
+        subtickCtx.lineWidth = 2;
+        subtickCtx.beginPath();
+        subtickCtx.moveTo(clickX - 3.5, lane2Y - 3.5);
+        subtickCtx.lineTo(clickX + 3.5, lane2Y + 3.5);
+        subtickCtx.moveTo(clickX + 3.5, lane2Y - 3.5);
+        subtickCtx.lineTo(clickX - 3.5, lane2Y + 3.5);
+        subtickCtx.stroke();
+
+        subtickCtx.font = '700 10px "JetBrains Mono", monospace';
+        subtickCtx.textAlign = 'left';
+        subtickCtx.fillStyle = '#F87171';
+        subtickCtx.fillText(`MISS (+${delayMs.toFixed(1)}ms)`, Math.min(w - 98, nextTickX + 12), lane2Y + 3.5);
+      }
+      subtickCtx.restore();
+
+      if (shotTriggered) {
+        subtickCtx.save();
+        subtickCtx.setLineDash([2, 3]);
+        subtickCtx.strokeStyle = 'rgba(245, 158, 11, 0.65)';
+        subtickCtx.lineWidth = 1.2;
+        subtickCtx.beginPath();
+        subtickCtx.moveTo(clickX, 24);
+        subtickCtx.lineTo(clickX, axisY);
+        subtickCtx.stroke();
+        subtickCtx.restore();
+
+        subtickCtx.beginPath();
+        subtickCtx.arc(clickX, axisY, 3.8, 0, Math.PI * 2);
+        subtickCtx.fillStyle = '#F59E0B';
+        subtickCtx.fill();
+
+        subtickCtx.strokeStyle = '#EF4444';
+        subtickCtx.lineWidth = 2.5;
+        subtickCtx.beginPath();
+        subtickCtx.moveTo(clickX, axisY);
+        subtickCtx.lineTo(nextTickX, axisY);
+        subtickCtx.stroke();
+
+        subtickCtx.beginPath();
+        subtickCtx.arc(nextTickX, axisY, 3.8, 0, Math.PI * 2);
+        subtickCtx.fillStyle = '#EF4444';
+        subtickCtx.fill();
+      } else {
+        const axisPlayX = padX + laneW * (0.06 + approachP * (clickProgress - 0.06));
+        subtickCtx.beginPath();
+        subtickCtx.arc(axisPlayX, axisY, 3.2, 0, Math.PI * 2);
+        subtickCtx.fillStyle = '#F59E0B';
+        subtickCtx.fill();
+      }
+
+      if (subtickFlash > 0.01) {
+        subtickCtx.fillStyle = `rgba(245, 158, 11, ${subtickFlash * 0.14})`;
+        subtickCtx.fillRect(0, 0, w, h);
+        subtickFlash *= 0.88;
+      }
+
+      requestAnimationFrame(renderSubtickGraphic);
+    }
+    requestAnimationFrame(renderSubtickGraphic);
+
+    // Real Liquipedia Esports Hub + Steam Patch Notes Integration
+    const esportsState = {
+      data: null,
+      tab: 'upcoming',
+      majorOnly: false,
+      selectedId: null,
+      picks: {}
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatKstDateTime(sec) {
+      return new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(new Date(sec * 1000));
+    }
+
+    function formatKstDateOnly(sec) {
+      return new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(new Date(sec * 1000));
+    }
+
+    function formatRelativeTime(m) {
+      if (m.status === 'live') return 'LIVE 진행 중';
+      if (m.status === 'recent') return '경기 종료';
+      const diffMin = Math.round((m.timestamp * 1000 - Date.now()) / 60000);
+      if (diffMin <= 0) return '곧 시작';
+      if (diffMin < 60) return diffMin + '분 후';
+      const diffHr = Math.round(diffMin / 60);
+      if (diffHr < 48) return diffHr + '시간 후';
+      return Math.round(diffHr / 24) + '일 후';
+    }
+
+    function parseLiquipediaHtmlClient(html) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      const sec1 = doc.querySelector('[data-toggle-area-content="1"]');
+      const sec2 = doc.querySelector('[data-toggle-area-content="2"]');
+      const nowSec = Math.floor(Date.now() / 1000);
+
+      function parseSection(root, type) {
+        if (!root) return [];
+        const tickerCards = Array.from(root.querySelectorAll('.match-ticker-card'));
+        const cards = tickerCards.length > 0 ? tickerCards : Array.from(root.querySelectorAll('.match-info'));
+
+        return cards.map((el, idx) => {
+          const timerEl = el.querySelector('.timer-object');
+          const timestamp = Number(timerEl?.getAttribute('data-timestamp') || 0);
+          if (!timestamp) return null;
+          const isFinished = timerEl?.getAttribute('data-finished') === 'finished' || timerEl?.classList.contains('timer-object-datetime-only');
+
+          const isTicker = el.classList.contains('match-ticker-card');
+          const opps = isTicker
+            ? el.querySelectorAll('.match-ticker-card__opponent')
+            : el.querySelectorAll('.match-info-header-opponent');
+          if (opps.length < 2) return null;
+
+          function readOpp(oppEl) {
+            const shortEl = oppEl.querySelector('.team-shortname');
+            const fullEl = oppEl.querySelector('.team-name');
+            const nameEl = oppEl.querySelector('.name');
+            const aEl = nameEl?.querySelector('a');
+            const name = (shortEl?.textContent || aEl?.textContent || nameEl?.textContent || 'TBD').trim();
+            const fullName = (fullEl?.textContent || aEl?.getAttribute('title') || name).replace(/\s*\(page does not exist\)\s*/i, '').trim();
+            const imgEl = oppEl.querySelector('.team-template-darkmode img') || oppEl.querySelector('img');
+            let logo = imgEl?.getAttribute('src') || null;
+            if (logo && logo.startsWith('/')) logo = 'https://liquipedia.net' + logo;
+            const scoreDiv = isTicker ? oppEl.querySelector(':scope > div:last-child') : null;
+            const parsedScore = scoreDiv && /^\d+$/.test(scoreDiv.textContent.trim()) ? Number(scoreDiv.textContent.trim()) : null;
+            return { name, fullName, logo, score: parsedScore };
+          }
+
+          const teamA = readOpp(opps[0]);
+          const teamB = readOpp(opps[1]);
+
+          let scoreA = teamA.score;
+          let scoreB = teamB.score;
+          if (!isTicker) {
+            const scoreEls = el.querySelectorAll('.match-info-header-scoreholder-score');
+            scoreA = scoreEls.length >= 2 ? Number(scoreEls[0].textContent.trim()) : null;
+            scoreB = scoreEls.length >= 2 ? Number(scoreEls[1].textContent.trim()) : null;
+          }
+
+          const rawBo = isTicker
+            ? (el.querySelector('.match-ticker-card__header > div')?.textContent || 'Bo3')
+            : (el.querySelector('.match-info-header-scoreholder-lower')?.textContent || '(Bo3)');
+          const boMatch = rawBo.match(/\b(Bo\d+)\b/i);
+          const bestOf = (boMatch ? boMatch[1] : rawBo.replace(/[()]/g, '')).trim();
+
+          const tourneyAnchor = el.querySelector('.match-ticker-card-tournament-name a, .match-info-tournament-name a');
+          const tournament = (tourneyAnchor?.textContent || 'CS2 Tournament').trim();
+          let tournamentUrl = tourneyAnchor?.getAttribute('href') || '/counterstrike/Liquipedia:Matches';
+          if (tournamentUrl.startsWith('/')) tournamentUrl = 'https://liquipedia.net' + tournamentUrl;
+          const isHighlighted = !!el.querySelector('.tournament-highlighted-bg') || /\b(major|blast|iem|esl|pgl)\b/i.test(tournament);
+
+          let status = type === 'recent' ? 'recent' : 'upcoming';
+          if (type === 'upcoming' && !isFinished && ((scoreA !== null && scoreB !== null) || (nowSec - timestamp >= 0 && nowSec - timestamp < 5 * 3600))) {
+            status = 'live';
+          }
+          return {
+            id: `${timestamp}-${teamA.name}-${teamB.name}-${idx}`,
+            status,
+            teamA: { name: teamA.name, fullName: teamA.fullName, logo: teamA.logo },
+            teamB: { name: teamB.name, fullName: teamB.fullName, logo: teamB.logo },
+            scoreA: Number.isFinite(scoreA) ? scoreA : null,
+            scoreB: Number.isFinite(scoreB) ? scoreB : null,
+            bestOf,
+            tournament,
+            tournamentUrl,
+            isMajorOrHighlighted: isHighlighted,
+            timestamp
+          };
+        }).filter(Boolean);
+      }
+
+      const liveAndUpcoming = parseSection(sec1, 'upcoming').sort((a, b) => {
+        if (a.status !== b.status) return a.status === 'live' ? -1 : 1;
+        if (a.isMajorOrHighlighted !== b.isMajorOrHighlighted) return a.isMajorOrHighlighted ? -1 : 1;
+        return a.timestamp - b.timestamp;
+      });
+      const recent = parseSection(sec2, 'recent').sort((a, b) => b.timestamp - a.timestamp);
+      return {
+        liveCount: liveAndUpcoming.filter(m => m.status === 'live').length,
+        liveAndUpcoming: liveAndUpcoming.slice(0, 16),
+        recent: recent.slice(0, 16)
+      };
+    }
+
+    function renderEsports() {
+      const data = esportsState.data;
+      const featuredEl = document.getElementById('esports-featured');
+      const listEl = document.getElementById('esports-list');
+      const badgeEl = document.getElementById('esports-status-badge');
+      const linkEl = document.getElementById('esports-source-link');
+
+      if (!data) return;
+
+      if (data.liveCount > 0) {
+        badgeEl.className = 'text-sm sm:text-base font-semibold font-display text-red-400 block';
+        badgeEl.textContent = `● Live (${data.liveCount})`;
+      } else {
+        badgeEl.className = 'text-sm sm:text-base font-semibold font-display text-gray-200 block';
+        badgeEl.textContent = '경기 일정 & 결과';
+      }
+
+      const raw = esportsState.tab === 'upcoming' ? data.liveAndUpcoming : data.recent;
+      const list = esportsState.majorOnly ? raw.filter(m => m.isMajorOrHighlighted) : raw;
+      const featured = list.find(m => m.id === esportsState.selectedId) || list[0];
+
+      if (!featured) {
+        featuredEl.innerHTML = '<div class="py-3 text-gray-400 text-xs sm:text-[11px]">해당 조건의 경기가 없습니다.</div>';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      linkEl.href = featured.tournamentUrl || 'https://liquipedia.net/counterstrike/Liquipedia:Matches';
+      const scoreHtml = featured.scoreA !== null && featured.scoreB !== null
+        ? `<div class="text-base font-bold font-mono tabular-nums text-[#F59E0B]">${featured.scoreA}:${featured.scoreB}</div>`
+        : `<div class="text-xs sm:text-[11px] font-mono font-semibold text-gray-400">VS</div>`;
+
+      const pick = esportsState.picks[featured.id];
+      const pickHtml = featured.status !== 'recent' ? `
+        <div class="mt-2 pt-1.5 border-t border-white/[0.06] grid grid-cols-2 gap-1.5 sm:gap-1">
+          <button data-pick="A" class="min-h-[44px] sm:min-h-0 py-2 sm:py-1 px-2 sm:px-1.5 text-xs sm:text-[10px] font-medium rounded truncate ${pick === 'A' ? 'bg-[#F59E0B] text-black font-semibold' : 'bg-white/[0.05] text-gray-300 hover:bg-white/[0.1]'}">${escapeHtml(featured.teamA.name)} 승</button>
+          <button data-pick="B" class="min-h-[44px] sm:min-h-0 py-2 sm:py-1 px-2 sm:px-1.5 text-xs sm:text-[10px] font-medium rounded truncate ${pick === 'B' ? 'bg-[#38BDF8] text-black font-semibold' : 'bg-white/[0.05] text-gray-300 hover:bg-white/[0.1]'}">${escapeHtml(featured.teamB.name)} 승</button>
+        </div>` : '';
+
+      featuredEl.className = 'bg-black/35 p-2.5 rounded-lg mb-2.5 text-left';
+      featuredEl.innerHTML = `
+        <div class="flex items-center justify-between gap-2 text-xs sm:text-[10px] mb-1.5">
+          <span class="truncate font-medium ${featured.isMajorOrHighlighted ? 'text-[#F59E0B]' : 'text-[#38BDF8]'}">${escapeHtml(featured.tournament)}</span>
+          <span class="shrink-0 font-mono text-gray-400">${escapeHtml(featured.bestOf)}</span>
+        </div>
+        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 py-0.5">
+          <div class="truncate font-bold font-display text-sm text-white text-left" title="${escapeHtml(featured.teamA.fullName)}">${escapeHtml(featured.teamA.name)}</div>
+          <div class="text-center px-1.5">${scoreHtml}</div>
+          <div class="truncate font-bold font-display text-sm text-white text-right" title="${escapeHtml(featured.teamB.fullName)}">${escapeHtml(featured.teamB.name)}</div>
+        </div>
+        <div class="mt-1.5 pt-1.5 border-t border-white/[0.06] flex items-center justify-between text-xs sm:text-[10px] font-mono text-gray-400">
+          <span>${formatKstDateTime(featured.timestamp)} KST</span>
+          <span class="${featured.status === 'live' ? 'text-red-400 font-semibold' : 'text-[#38BDF8]'}">${formatRelativeTime(featured)}</span>
+        </div>
+        ${pickHtml}
+      `;
+
+      featuredEl.querySelectorAll('[data-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          esportsState.picks[featured.id] = btn.getAttribute('data-pick');
+          renderEsports();
+        });
+      });
+
+      listEl.innerHTML = list.slice(0, 4).map(m => {
+        const selected = m.id === featured.id;
+        const rightText = m.scoreA !== null && m.scoreB !== null
+          ? `<span class="text-[#F59E0B] font-semibold">${m.scoreA}:${m.scoreB}</span>`
+          : `<span class="text-gray-400">${formatKstDateTime(m.timestamp).split(' ').slice(-1)[0]}</span>`;
+        return `
+          <button data-match-id="${escapeHtml(m.id)}" class="w-full text-left min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 px-1.5 sm:px-1 text-xs sm:text-[11px] flex items-center justify-between gap-2 transition-colors ${selected ? 'text-white bg-white/[0.04]' : 'text-gray-300 hover:bg-white/[0.02]'}">
+            <div class="min-w-0 flex-1 truncate">
+              ${m.isMajorOrHighlighted ? '<span class="text-xs sm:text-[9px] font-mono text-[#F59E0B] mr-1">MAJOR</span>' : ''}
+              <span class="truncate">${escapeHtml(m.teamA.name)} vs ${escapeHtml(m.teamB.name)}</span>
+            </div>
+            <div class="shrink-0 font-mono text-right tabular-nums text-xs sm:text-[11px]">${rightText}</div>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-match-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          esportsState.selectedId = btn.getAttribute('data-match-id');
+          renderEsports();
+        });
+      });
+    }
+
+    async function loadEsportsHub(forceRefresh = false) {
+      const featuredEl = document.getElementById('esports-featured');
+      try {
+        let data = null;
+        try {
+          const res = await fetch(forceRefresh ? '/api/esports?refresh=1' : '/api/esports');
+          const ct = res.headers.get('content-type') || '';
+          if (res.ok && ct.includes('application/json')) data = await res.json();
+        } catch {}
+
+        if (!data) {
+          try {
+            const lqRes = await fetch('https://liquipedia.net/counterstrike/api.php?action=parse&page=Liquipedia:Matches&prop=text&format=json&origin=*');
+            if (lqRes.ok) {
+              const lqJson = await lqRes.json();
+              const parsed = parseLiquipediaHtmlClient(lqJson.parse.text['*']);
+              if (parsed.liveAndUpcoming.length > 0 || parsed.recent.length > 0) data = parsed;
+            }
+          } catch {}
+        }
+
+        if (!data) {
+          const snapRes = await fetch('./data/esports.json');
+          if (snapRes.ok) data = await snapRes.json();
+        }
+
+        if (!data) throw new Error('Liquipedia API 연결 실패');
+        esportsState.data = data;
+        renderEsports();
+      } catch (err) {
+        featuredEl.innerHTML = `<div class="text-red-300 text-xs">실시간 경기 데이터 연결 실패 (${escapeHtml(err.message)})</div>`;
+      }
+    }
+
+    document.getElementById('esports-refresh-btn').addEventListener('click', () => loadEsportsHub(true));
+    document.getElementById('esports-tab-upcoming').addEventListener('click', () => {
+      esportsState.tab = 'upcoming';
+      esportsState.selectedId = null;
+      document.getElementById('esports-tab-upcoming').className = 'min-h-[44px] sm:min-h-0 py-2.5 sm:py-1 text-xs sm:text-[11px] font-semibold rounded bg-[#1D2230] text-white';
+      document.getElementById('esports-tab-recent').className = 'min-h-[44px] sm:min-h-0 py-2.5 sm:py-1 text-xs sm:text-[11px] font-medium rounded text-gray-400 hover:text-white';
+      renderEsports();
+    });
+    document.getElementById('esports-tab-recent').addEventListener('click', () => {
+      esportsState.tab = 'recent';
+      esportsState.selectedId = null;
+      document.getElementById('esports-tab-recent').className = 'min-h-[44px] sm:min-h-0 py-2.5 sm:py-1 text-xs sm:text-[11px] font-semibold rounded bg-[#1D2230] text-white';
+      document.getElementById('esports-tab-upcoming').className = 'min-h-[44px] sm:min-h-0 py-2.5 sm:py-1 text-xs sm:text-[11px] font-medium rounded text-gray-400 hover:text-white';
+      renderEsports();
+    });
+    document.getElementById('esports-major-btn').addEventListener('click', (e) => {
+      esportsState.majorOnly = !esportsState.majorOnly;
+      esportsState.selectedId = null;
+      e.target.className = esportsState.majorOnly
+        ? 'min-h-[44px] sm:min-h-0 px-3 sm:px-2 py-2.5 sm:py-1 text-xs sm:text-[10px] font-mono rounded border bg-[#F59E0B]/15 border-[#F59E0B]/50 text-[#F59E0B] font-semibold whitespace-nowrap'
+        : 'min-h-[44px] sm:min-h-0 px-3 sm:px-2 py-2.5 sm:py-1 text-xs sm:text-[10px] font-mono rounded border bg-black/30 border-white/[0.08] text-gray-400 hover:text-white whitespace-nowrap';
+      renderEsports();
+    });
+
+    async function loadPatchNotesHub() {
+      const listEl = document.getElementById('patch-notes-list');
+      const dateEl = document.getElementById('patch-latest-date');
+      try {
+        let data = null;
+        try {
+          const res = await fetch('/api/patch-notes');
+          const ct = res.headers.get('content-type') || '';
+          if (res.ok && ct.includes('application/json')) data = await res.json();
+        } catch {}
+
+        if (!data) {
+          const snapRes = await fetch('./data/patch-notes.json');
+          if (snapRes.ok) data = await snapRes.json();
+        }
+
+        if (!data) throw new Error('패치노트 데이터 응답 오류');
+        const notes = data.notes || [];
+        if (notes[0]) dateEl.textContent = formatKstDateOnly(notes[0].date);
+        listEl.innerHTML = notes.slice(0, 3).map((n, idx) => `
+          <a href="${escapeHtml(n.url)}" target="_blank" rel="noreferrer" class="block py-3 sm:py-2 first:pt-0 last:pb-0 group min-h-[44px] sm:min-h-0">
+            <div class="flex justify-between gap-2 text-xs sm:text-[11px] font-semibold mb-0.5 ${idx === 0 ? 'text-[#F59E0B]' : 'text-white'} group-hover:underline">
+              <span class="truncate">${escapeHtml(n.title)}</span>
+              <span class="text-xs sm:text-[10px] text-gray-500 font-mono shrink-0">${formatKstDateOnly(n.date)}</span>
+            </div>
+            <p class="text-xs sm:text-[11px] text-gray-400 leading-snug line-clamp-1">${escapeHtml((n.highlights || []).join(' · ') || 'Steam 공식 업데이트 원문 확인')}</p>
+          </a>
+        `).join('');
+      } catch {
+        listEl.innerHTML = `
+          <div class="py-4 text-xs text-gray-400">
+            <p class="mb-2">패치노트 피드를 불러오지 못했습니다. 공식 업데이트 페이지에서 바로 확인할 수 있습니다.</p>
+            <a href="https://www.counter-strike.net/news/updates" target="_blank" rel="noreferrer" class="text-[#38BDF8] hover:underline">Counter-Strike 2 공식 패치노트 바로가기 ↗</a>
+          </div>`;
+      }
+    }
+
+    loadEsportsHub(false);
+    loadPatchNotesHub();
+
+    // Map callouts calibrated to official 1:1 CS2 radar minimaps
+    const mapCallouts = {
+      dust2: [
+        { name: 'A Long', x: 86, y: 48, tip: '교전 거리 최장 구역, 초탄 헤드샷 및 AWP 대치 유리' },
+        { name: 'Catwalk (숏)', x: 64, y: 31, tip: 'A 사이트 진입 전 연막 차단 및 계단 플래시 필수' },
+        { name: 'Mid Doors', x: 47, y: 40, tip: '미드 더블 도어 초반 AWP 픽 주의 구역' },
+        { name: 'B Site', x: 20, y: 15, tip: '좁은 터널 진입로와 윈도우 리테이크 경계' }
+      ],
+      mirage: [
+        { name: 'Mid Window', x: 37, y: 46, tip: '스폰 직후 정글/윈도우 연막탄 투척 1순위' },
+        { name: 'A Palace', x: 75, y: 76, tip: '고지대 2층 수직 앵글 및 램프와 동시 압박' },
+        { name: 'A Ramp', x: 67, y: 65, tip: 'T 진영 A 사이트 주요 러시 및 CT/정글 연막 라인업' },
+        { name: 'B Apartments', x: 42, y: 19, tip: '근거리 교전 및 B 사이트 쇼트 연계 진입' }
+      ],
+      inferno: [
+        { name: 'Banana', x: 45, y: 47, tip: '화염병·고폭 수류탄 전초전이 가장 치열한 핵심 통로' },
+        { name: 'Apartments', x: 83, y: 60, tip: '보일러/발코니 연계로 A 사이트 2층 장악' },
+        { name: 'A Site (Pit)', x: 81, y: 74, tip: '헤드 온리 수비 앵글 및 리테이크 저지 포지션' },
+        { name: 'B Site', x: 48, y: 22, tip: 'CT/관짝 연막 차단 후 진입 용이' }
+      ],
+      nuke: [
+        { name: 'Ramp', x: 56, y: 35, tip: 'B 사이트 직행 경사로, 빠른 회전 차단' },
+        { name: 'A Site', x: 57, y: 51, tip: '사일로/허트 중심의 수직 다층 교전 구역' },
+        { name: 'Outside (Yard)', x: 56, y: 70, tip: '장거리 AWP 견제 및 2~3중 연막벽 전개 필요' },
+        { name: 'Secret', x: 71, y: 67, tip: '야드 돌파 후 지하 B 사이트 기습 루트' }
+      ]
+    };
+    function selectMap(m) {
+      const mapImg = document.getElementById('radar-map-img');
+      if (mapImg) {
+        mapImg.onerror = () => {
+          mapImg.onerror = null;
+          mapImg.src = `https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/main/images/radars/de_${m}_radar_psd.png`;
+        };
+        mapImg.src = `./maps/de_${m}_radar.png`;
+        mapImg.alt = `CS2 de_${m} tactical radar`;
+      }
+      const container = document.getElementById('radar-pins');
+      container.innerHTML = '';
+      const list = mapCallouts[m] || mapCallouts.dust2;
+      list.forEach((c, idx) => {
+        const btn = document.createElement('button');
+        btn.textContent = c.name;
+        btn.className = idx === 0
+          ? 'absolute -translate-x-1/2 -translate-y-1/2 min-h-[36px] sm:min-h-0 px-2.5 py-1.5 sm:px-1.5 sm:py-0.5 rounded text-xs sm:text-[10px] font-mono font-semibold whitespace-nowrap bg-[#F59E0B] text-black shadow-lg scale-105 z-10'
+          : 'absolute -translate-x-1/2 -translate-y-1/2 min-h-[36px] sm:min-h-0 px-2.5 py-1.5 sm:px-1.5 sm:py-0.5 rounded text-xs sm:text-[10px] font-mono font-semibold whitespace-nowrap bg-[#090B10]/90 text-gray-200 border border-white/[0.15] hover:border-[#F59E0B]';
+        btn.style.left = c.x + '%';
+        btn.style.top = c.y + '%';
+        btn.onclick = () => {
+          document.getElementById('radar-tip-box').innerHTML = `<div class="flex items-center justify-between text-xs font-semibold text-white mb-1"><span>${c.name}</span><span class="text-xs sm:text-[11px] font-mono text-gray-500">de_${m}</span></div><p class="text-gray-400 text-xs leading-relaxed">${c.tip}</p>`;
+          Array.from(container.children).forEach(el => {
+            el.className = el === btn
+              ? 'absolute -translate-x-1/2 -translate-y-1/2 min-h-[36px] sm:min-h-0 px-2.5 py-1.5 sm:px-1.5 sm:py-0.5 rounded text-xs sm:text-[10px] font-mono font-semibold whitespace-nowrap bg-[#F59E0B] text-black shadow-lg scale-105 z-10'
+              : 'absolute -translate-x-1/2 -translate-y-1/2 min-h-[36px] sm:min-h-0 px-2.5 py-1.5 sm:px-1.5 sm:py-0.5 rounded text-xs sm:text-[10px] font-mono font-semibold whitespace-nowrap bg-[#090B10]/90 text-gray-200 border border-white/[0.15] hover:border-[#F59E0B]';
+          });
+        };
+        container.appendChild(btn);
+      });
+      if (list[0]) {
+        document.getElementById('radar-tip-box').innerHTML = `<div class="flex items-center justify-between text-xs font-semibold text-white mb-1"><span>${list[0].name}</span><span class="text-xs sm:text-[11px] font-mono text-gray-500">de_${m}</span></div><p class="text-gray-400 text-xs leading-relaxed">${list[0].tip}</p>`;
+      }
+      const statEl = document.getElementById('radar-selected-map-stat');
+      if (statEl) statEl.textContent = `de_${m} · 4핀`;
+      document.querySelectorAll('.map-tab').forEach(btn => {
+        btn.className = btn.textContent.toLowerCase().includes(m)
+          ? 'map-tab min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-semibold rounded bg-[#1D2230] text-[#38BDF8]'
+          : 'map-tab min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-medium rounded text-gray-400 hover:text-white';
+      });
+    }
+    selectMap('dust2');
+
+    // Hardware FPS calculation (Realistic CPU/GPU/RAM bottleneck model)
+    const CPU_CAPS = { i5_7th: 85, i5_10th: 120, r5_5600: 165, i5_13th: 235, i7_14th: 295, r7_x3d: 390 };
+    const GPU_CAPS = { gtx1060: 88, gtx1660s: 112, rtx3060: 145, rtx4060: 205, rtx4070: 290, rtx4080: 420 };
+    const RAM_SPECS = {
+      '8gb': { mult: 0.78, low1: 0.52 },
+      '16gb': { mult: 1.0, low1: 0.68 },
+      '32gb': { mult: 1.04, low1: 0.72 }
+    };
+    const PRESET_SPECS = {
+      '1080p_high': { mult: 1.0, gpuScale: 1.0 },
+      '1080p_low': { mult: 1.12, gpuScale: 1.25 },
+      '1440p_high': { mult: 0.94, gpuScale: 0.72 }
+    };
+
+    function calcFps() {
+      const cpuEl = document.getElementById('spec-cpu');
+      const gpuEl = document.getElementById('spec-gpu');
+      const ramEl = document.getElementById('spec-ram');
+      const presetEl = document.getElementById('spec-preset');
+
+      const cpuCap = CPU_CAPS[cpuEl.value] ?? 120;
+      const gpuCap = GPU_CAPS[gpuEl.value] ?? 145;
+      const ramSpec = RAM_SPECS[ramEl.value] ?? RAM_SPECS['16gb'];
+      const presetSpec = PRESET_SPECS[presetEl.value] ?? PRESET_SPECS['1080p_high'];
+
+      const effCpu = cpuCap * presetSpec.mult;
+      const effGpu = gpuCap * presetSpec.gpuScale;
+      const avgFps = Math.max(30, Math.round(Math.min(effCpu, effGpu) * ramSpec.mult));
+      const low1Fps = Math.max(20, Math.round(avgFps * ramSpec.low1));
+
+      let bottleneckMsg = 'CPU·GPU 밸런스 양호';
+      if (ramEl.value === '8gb') {
+        bottleneckMsg = '8GB 싱글 채널 메모리 병목 (16GB 듀얼 권장)';
+      } else if (effCpu < effGpu * 0.92) {
+        bottleneckMsg = `CPU 제한 (${cpuEl.options[cpuEl.selectedIndex].text.split(' (')[0]} 5v5 교전 상한)`;
+      } else if (effGpu < effCpu * 0.92) {
+        bottleneckMsg = `GPU 제한 (${gpuEl.options[gpuEl.selectedIndex].text.replace('NVIDIA ', '')} 렌더링 상한)`;
+      }
+
+      let monitorTier = '60Hz 구동';
+      let monitorClass = 'text-yellow-400 font-bold';
+      if (avgFps >= 240) {
+        monitorTier = '240Hz+ Ready';
+        monitorClass = 'text-[#00FF00] font-bold';
+      } else if (avgFps >= 144) {
+        monitorTier = '144Hz 안정';
+        monitorClass = 'text-[#00E5FF] font-bold';
+      } else if (avgFps >= 110) {
+        monitorTier = '120Hz 권장';
+        monitorClass = 'text-[#FF9900] font-bold';
+      } else if (avgFps < 75) {
+        monitorTier = '60Hz 최소';
+        monitorClass = 'text-red-400 font-bold';
+      }
+
+      document.getElementById('spec-fps').textContent = avgFps;
+      document.getElementById('spec-low1').textContent = '~' + low1Fps;
+      document.getElementById('spec-bottleneck').textContent = bottleneckMsg;
+      const tierEl = document.getElementById('spec-monitor-tier');
+      tierEl.textContent = monitorTier;
+      tierEl.className = monitorClass;
+    }
+    document.getElementById('spec-cpu').addEventListener('change', calcFps);
+    document.getElementById('spec-gpu').addEventListener('change', calcFps);
+    document.getElementById('spec-ram').addEventListener('change', calcFps);
+    document.getElementById('spec-preset').addEventListener('change', calcFps);
+    calcFps();
+
+    /* ==========================================================================
+       3. 2D AK-47 AIM TRAINER ENGINE (GRID FLICK & SPRAY TRACER)
+       ========================================================================== */
+    const aimCanvas = document.getElementById('aimCanvas');
+    const aimCtx = aimCanvas.getContext('2d');
+
+    // AK-47 30-round recoil offsets
+    const recoilPattern = [
+      { b: 1,  x: 0,   y: 0,    cx: 0,   cy: 0 },
+      { b: 2,  x: 0,   y: -14,  cx: 0,   cy: 14 },
+      { b: 3,  x: 1,   y: -32,  cx: -1,  cy: 32 },
+      { b: 4,  x: -2,  y: -54,  cx: 2,   cy: 54 },
+      { b: 5,  x: -4,  y: -78,  cx: 4,   cy: 78 },
+      { b: 6,  x: -7,  y: -104, cx: 7,   cy: 104 },
+      { b: 7,  x: -8,  y: -128, cx: 8,   cy: 128 },
+      { b: 8,  x: -6,  y: -148, cx: 6,   cy: 148 },
+      { b: 9,  x: -2,  y: -164, cx: 2,   cy: 164 },
+      { b: 10, x: 6,   y: -176, cx: -6,  cy: 176 },
+      { b: 11, x: 16,  y: -180, cx: -16, cy: 180 },
+      { b: 12, x: 28,  y: -178, cx: -28, cy: 178 },
+      { b: 13, x: 42,  y: -172, cx: -42, cy: 172 },
+      { b: 14, x: 54,  y: -168, cx: -54, cy: 168 },
+      { b: 15, x: 63,  y: -166, cx: -63, cy: 166 },
+      { b: 16, x: 67,  y: -167, cx: -67, cy: 167 },
+      { b: 17, x: 62,  y: -172, cx: -62, cy: 172 },
+      { b: 18, x: 48,  y: -176, cx: -48, cy: 176 },
+      { b: 19, x: 28,  y: -180, cx: -28, cy: 180 },
+      { b: 20, x: 6,   y: -183, cx: -6,  cy: 183 },
+      { b: 21, x: -16, y: -184, cx: 16,  cy: 184 },
+      { b: 22, x: -38, y: -183, cx: 38,  cy: 183 },
+      { b: 23, x: -56, y: -181, cx: 56,  cy: 181 },
+      { b: 24, x: -68, y: -178, cx: 68,  cy: 178 },
+      { b: 25, x: -74, y: -175, cx: 74,  cy: 175 },
+      { b: 26, x: -71, y: -174, cx: 71,  cy: 174 },
+      { b: 27, x: -58, y: -176, cx: 58,  cy: 176 },
+      { b: 28, x: -36, y: -179, cx: 36,  cy: 179 },
+      { b: 29, x: -14, y: -181, cx: 14,  cy: 181 },
+      { b: 30, x: 4,   y: -180, cx: -4,  cy: 180 }
+    ];
+
+    const mapThemes = {
+      dust2:   { name: 'Dust II', bg: '#1c1813', grid: 'rgba(212, 172, 117, 0.12)', accent: '#F59E0B' },
+      mirage:  { name: 'Mirage',  bg: '#1d1512', grid: 'rgba(224, 130, 90, 0.12)',  accent: '#F97316' },
+      inferno: { name: 'Inferno', bg: '#141416', grid: 'rgba(160, 160, 175, 0.1)',  accent: '#EF4444' },
+      nuke:    { name: 'Nuke',    bg: '#0f171d', grid: 'rgba(0, 229, 255, 0.1)',    accent: '#38BDF8' }
+    };
+    let currentAimTheme = mapThemes.dust2;
+
+    let aimMode = 'flick'; // 'flick' or 'spray'
+    let isAimPlaying = false;
+    let timeLimit = 10;
+    let timerRemaining = 10;
+    let timerInterval = null;
+
+    let shotsTotal = 0;
+    let shotsHit = 0;
+    let flickScore = 0;
+    let flickCombo = 0;
+    let flickMaxCombo = 0;
+    let reactionTimes = [];
+
+    const flickTargets = [];
+    const flickTargetHistory = [];
+    let flickNextTargetId = 1;
+    const aimDecals = [];
+    const aimSparks = [];
+    let aimMouse = { x: 450, y: 260 };
+    let muzzleTimer = 0;
+
+    // Spray mode states
+    let sprayShots = 0;
+    let sprayActive = false;
+    let sprayFinished = false;
+    let sprayLastStats = { matchScore: 0, avgVar: 0, onTarget: 0, rounds: 0 };
+    let isMouseDown = false;
+    let sprayInterval = null;
+    let sprayStartPos = { x: 450, y: 260 };
+    let sprayUserOffsets = [];
+    let showGuide = true;
+    let currentReportUrl = '';
+    let currentReportMode = 'flick';
+
+    function setAimMap(m) {
+      currentAimTheme = mapThemes[m] || mapThemes.dust2;
+      document.querySelectorAll('.aim-map-btn').forEach(btn => {
+        btn.className = btn.textContent.toLowerCase().includes(m)
+          ? 'aim-map-btn min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs sm:text-[11px] font-semibold rounded bg-[#F59E0B]/20 text-[#F59E0B]'
+          : 'aim-map-btn min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs sm:text-[11px] font-medium rounded bg-black/30 text-gray-400';
+      });
+    }
+
+    function setTimeLimit(sec) {
+      timeLimit = sec;
+      timerRemaining = sec;
+      document.getElementById('hud-timer').textContent = sec + 's';
+      if (aimMode === 'flick' && !isAimPlaying) {
+        document.getElementById('aim-action-btn').textContent = `Grid Flick 시작 (${sec}초)`;
+      }
+      document.querySelectorAll('.time-btn').forEach(btn => {
+        btn.className = btn.textContent.includes(sec + '')
+          ? 'time-btn flex-1 min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-mono rounded bg-[#F59E0B]/20 text-[#F59E0B] font-semibold'
+          : 'time-btn flex-1 min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-mono rounded bg-black/30 text-gray-400';
+      });
+    }
+
+    function closeAimReportModal() {
+      const overlay = document.getElementById('flick-result-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      const fb = document.getElementById('report-share-feedback');
+      fb.classList.add('hidden');
+      fb.textContent = '';
+    }
+
+    function switchToAimMode(nextMode) {
+      aimMode = nextMode;
+      closeAimReportModal();
+      clearInterval(timerInterval);
+      clearInterval(sprayInterval);
+      isAimPlaying = false;
+      sprayActive = false;
+
+      if (nextMode === 'flick') {
+        document.getElementById('tab-mode-flick').className = 'min-h-[44px] sm:min-h-0 px-3.5 py-2.5 sm:py-2 text-xs font-semibold rounded bg-[#F59E0B] text-black';
+        document.getElementById('tab-mode-spray').className = 'min-h-[44px] sm:min-h-0 px-3.5 py-2.5 sm:py-2 text-xs font-semibold rounded text-gray-400 hover:text-white';
+        document.getElementById('flick-time-box').classList.remove('hidden');
+        document.getElementById('spray-guide-box').classList.add('hidden');
+        document.getElementById('aim-action-btn').textContent = `Grid Flick 시작 (${timeLimit}초)`;
+        document.getElementById('aim-action-btn').className = 'w-full min-h-[44px] sm:min-h-0 py-3 sm:py-2.5 px-4 font-semibold text-xs rounded-md bg-[#F59E0B] hover:bg-[#D97706] text-black transition-colors';
+        document.getElementById('flick-start-overlay').classList.remove('hidden');
+        document.getElementById('hud-timer').textContent = timeLimit + 's';
+      } else {
+        document.getElementById('tab-mode-spray').className = 'min-h-[44px] sm:min-h-0 px-3.5 py-2.5 sm:py-2 text-xs font-semibold rounded bg-[#38BDF8] text-black';
+        document.getElementById('tab-mode-flick').className = 'min-h-[44px] sm:min-h-0 px-3.5 py-2.5 sm:py-2 text-xs font-semibold rounded text-gray-400 hover:text-white';
+        document.getElementById('flick-time-box').classList.add('hidden');
+        document.getElementById('spray-guide-box').classList.remove('hidden');
+        document.getElementById('aim-action-btn').textContent = '탄창 재장전 (30/30)';
+        document.getElementById('aim-action-btn').className = 'w-full min-h-[44px] sm:min-h-0 py-3 sm:py-2.5 px-4 font-semibold text-xs rounded-md bg-[#38BDF8] hover:bg-[#0EA5E9] text-black transition-colors';
+        document.getElementById('flick-start-overlay').classList.add('hidden');
+        resetSpray();
+      }
+    }
+
+    document.getElementById('tab-mode-flick').addEventListener('click', () => switchToAimMode('flick'));
+    document.getElementById('tab-mode-spray').addEventListener('click', () => switchToAimMode('spray'));
+
+    document.getElementById('toggle-spray-guide').addEventListener('click', () => {
+      showGuide = !showGuide;
+      document.getElementById('toggle-spray-guide').textContent = showGuide ? '가이드 ON (역보정 선)' : '가이드 OFF (실전)';
+    });
+
+    let showCrosshair = false;
+    const aimSize = { width: 900, height: 520, dpr: 1 };
+
+    function syncAimCanvasSize() {
+      const rect = aimCanvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      aimSize.width = Math.round(rect.width);
+      aimSize.height = Math.round(rect.height);
+      aimSize.dpr = dpr;
+      aimCanvas.width = Math.round(aimSize.width * dpr);
+      aimCanvas.height = Math.round(aimSize.height * dpr);
+
+      const padding = 48;
+      for (let i = 0; i < flickTargets.length; i++) {
+        flickTargets[i].x = Math.min(Math.max(padding, flickTargets[i].x), Math.max(padding, aimSize.width - padding));
+        flickTargets[i].y = Math.min(Math.max(padding, flickTargets[i].y), Math.max(padding, aimSize.height - padding));
+      }
+      for (let i = 0; i < flickTargetHistory.length; i++) {
+        flickTargetHistory[i].x = Math.min(Math.max(padding, flickTargetHistory[i].x), Math.max(padding, aimSize.width - padding));
+        flickTargetHistory[i].y = Math.min(Math.max(padding, flickTargetHistory[i].y), Math.max(padding, aimSize.height - padding));
+      }
+    }
+    syncAimCanvasSize();
+    new ResizeObserver(syncAimCanvasSize).observe(aimCanvas);
+    window.addEventListener('resize', syncAimCanvasSize);
+
+    function getAimCoords(e) {
+      const rect = aimCanvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / Math.max(1, rect.width)) * aimSize.width,
+        y: ((e.clientY - rect.top) / Math.max(1, rect.height)) * aimSize.height
+      };
+    }
+
+    document.getElementById('toggle-crosshair-btn').addEventListener('click', () => {
+      showCrosshair = !showCrosshair;
+      const btn = document.getElementById('toggle-crosshair-btn');
+      const status = document.getElementById('crosshair-status');
+      if (showCrosshair) {
+        btn.textContent = '십자가 조준선 끄기';
+        btn.className = 'w-full min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-medium rounded bg-[#00FF00]/15 text-[#00FF00] border border-[#00FF00]/40 transition-colors';
+        status.textContent = '십자가 ON';
+        status.className = 'text-[#00FF00] font-semibold';
+        aimCanvas.classList.remove('cursor-default');
+        aimCanvas.classList.add('cursor-none');
+      } else {
+        btn.textContent = '십자가 조준선 켜기';
+        btn.className = 'w-full min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 text-xs font-medium rounded bg-black/30 text-gray-300 hover:text-white transition-colors';
+        status.textContent = '일반 커서';
+        status.className = 'text-gray-500';
+        aimCanvas.classList.remove('cursor-none');
+        aimCanvas.classList.add('cursor-default');
+      }
+    });
+
+    function createNonOverlappingTarget(excludeIdx = -1) {
+      const radius = 18;
+      const padding = 48;
+      const safeW = Math.max(radius * 2 + 10, aimSize.width - padding * 2);
+      const safeH = Math.max(radius * 2 + 10, aimSize.height - padding * 2);
+      let bestX = padding + Math.random() * safeW;
+      let bestY = padding + Math.random() * safeH;
+
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const cx = padding + Math.random() * safeW;
+        const cy = padding + Math.random() * safeH;
+        const overlaps = flickTargets.some((t, idx) => {
+          if (idx === excludeIdx) return false;
+          return Math.hypot(cx - t.x, cy - t.y) < radius * 2.8;
+        });
+        if (!overlaps) {
+          bestX = cx;
+          bestY = cy;
+          break;
+        }
+      }
+      return {
+        id: flickNextTargetId++,
+        x: bestX,
+        y: bestY,
+        radius,
+        spawn: performance.now()
+      };
+    }
+
+    function initFlickTargets() {
+      flickTargets.length = 0;
+      flickTargetHistory.length = 0;
+      const count = 4;
+      for (let i = 0; i < count; i++) {
+        const t = createNonOverlappingTarget();
+        flickTargets.push(t);
+        flickTargetHistory.push({ id: t.id, x: t.x, y: t.y, radius: t.radius, status: 'active' });
+      }
+    }
+
+    function getFlickRank(acc, kpsVal) {
+      const kpsNum = Number(kpsVal);
+      if (acc >= 92 && kpsNum >= 2.2) return { title: 'THE GLOBAL ELITE', color: '#FFD700', tier: 'S+' };
+      if (acc >= 85 && kpsNum >= 1.8) return { title: 'SUPREME MASTER FIRST CLASS', color: '#FF9900', tier: 'S' };
+      if (acc >= 75 && kpsNum >= 1.4) return { title: 'LEGENDARY EAGLE', color: '#00E5FF', tier: 'A' };
+      if (acc >= 65) return { title: 'MASTER GUARDIAN ELITE', color: '#A855F7', tier: 'B' };
+      return { title: 'GOLD NOVA III', color: '#9CA3AF', tier: 'C' };
+    }
+
+    function getSprayRank(matchScore, onTarget) {
+      if (matchScore >= 85 && onTarget >= 24) return { title: 'AK-47 RECOIL MASTER', color: '#FFD700', tier: 'S+' };
+      if (matchScore >= 70 && onTarget >= 18) return { title: 'SPRAY SPECIALIST', color: '#38BDF8', tier: 'S' };
+      if (matchScore >= 50 && onTarget >= 12) return { title: 'RIFLE CONTROLLER', color: '#F59E0B', tier: 'A' };
+      return { title: 'TACTICAL TRAINEE', color: '#9CA3AF', tier: 'B' };
+    }
+
+    function drawReportRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function generateAimReportDataUrl(payload) {
+      const W = 1200;
+      const H = 675;
+      const c = document.createElement('canvas');
+      c.width = W;
+      c.height = H;
+      const ctx = c.getContext('2d');
+      if (!ctx) return '';
+
+      const isFlick = payload.mode === 'flick';
+      const modeAccent = isFlick ? '#F59E0B' : '#38BDF8';
+
+      ctx.fillStyle = '#090B10';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx <= W; gx += 40) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      }
+      for (let gy = 0; gy <= H; gy += 40) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+      }
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+
+      ctx.fillStyle = modeAccent;
+      ctx.fillRect(20, 20, W - 40, 5);
+
+      ctx.font = '700 16px "JetBrains Mono", monospace';
+      ctx.fillStyle = modeAccent;
+      ctx.textAlign = 'left';
+      ctx.fillText('COUNTER-STRIKE 2 · AK-47 AIM REPORT', 56, 68);
+
+      const nowStr = new Intl.DateTimeFormat('ko-KR', {
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(new Date());
+
+      ctx.font = '500 15px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#9CA3AF';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${payload.mapName.toUpperCase()}  ·  ${nowStr}`, W - 56, 68);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(56, 90); ctx.lineTo(W - 56, 90); ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.font = '600 17px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#9CA3AF';
+      ctx.fillText(
+        isFlick ? `GRID FLICK (${payload.durationSec}s)` : `SPRAY TRACER (${payload.rounds} ROUNDS)`,
+        56, 134
+      );
+
+      ctx.font = '800 44px "Barlow Condensed", "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = payload.rank.color || modeAccent;
+      ctx.fillText(payload.rank.title, 56, 188);
+
+      drawReportRoundRect(ctx, 56, 206, 128, 34, 6);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.fill();
+      ctx.strokeStyle = payload.rank.color || modeAccent;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.font = '700 18px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.fillText(`TIER ${payload.rank.tier}`, 56 + 64, 229);
+
+      ctx.textAlign = 'left';
+      ctx.font = '600 15px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#D1D5DB';
+      if (isFlick) {
+        ctx.fillText(`MAX COMBO ${payload.maxCombo}x  ·  HITS ${payload.shotsHit}/${payload.shotsFired}`, 202, 229);
+      } else {
+        ctx.fillText('AK-47 600 RPM T-PATTERN CONTROL', 202, 229);
+      }
+
+      const stats = isFlick
+        ? [
+            { label: '최종 점수 (SCORE)', value: `${payload.score.toLocaleString()}`, color: '#FFFFFF' },
+            { label: '명중률 (ACCURACY)', value: `${payload.accuracy}%`, color: '#F59E0B' },
+            { label: '초당 타격 (KPS)', value: `${payload.kps}/s`, color: '#38BDF8' },
+            { label: '평균 반응속도', value: `${payload.avgReaction} ms`, color: '#FFFFFF' }
+          ]
+        : [
+            { label: '반동 일치율 (CONTROL)', value: `${payload.matchScore}%`, color: '#38BDF8' },
+            { label: '유효 타격 (ON TARGET)', value: `${payload.onTarget} / ${payload.rounds}`, color: '#F59E0B' },
+            { label: '평균 탄착 오차', value: `±${payload.avgVar} px`, color: '#FFFFFF' },
+            { label: '사격 탄약 (ROUNDS)', value: `${payload.rounds} 발`, color: '#D1D5DB' }
+          ];
+
+      const cardW = 326, cardH = 142, gapX = 22, gapY = 20, startX = 56, startY = 266;
+      stats.forEach((st, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const cx = startX + col * (cardW + gapX);
+        const cy = startY + row * (cardH + gapY);
+
+        drawReportRoundRect(ctx, cx, cy, cardW, cardH, 10);
+        ctx.fillStyle = '#10131B';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.font = '600 15px "JetBrains Mono", "Malgun Gothic", sans-serif';
+        ctx.fillStyle = '#9CA3AF';
+        ctx.fillText(st.label, cx + 24, cy + 42);
+
+        ctx.font = '700 44px "JetBrains Mono", sans-serif';
+        ctx.fillStyle = st.color;
+        ctx.fillText(st.value, cx + 24, cy + 104);
+      });
+
+      const panelX = 762, panelY = 120, panelW = 382, panelH = 450;
+      drawReportRoundRect(ctx, panelX, panelY, panelW, panelH, 12);
+      ctx.fillStyle = '#0D1018';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.font = '700 14px "JetBrains Mono", monospace';
+      ctx.fillStyle = modeAccent;
+      ctx.fillText(isFlick ? 'SHOT DISTRIBUTION' : 'SPRAY GROUPING', panelX + 22, panelY + 34);
+
+      ctx.textAlign = 'right';
+      ctx.font = '500 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#9CA3AF';
+      const targetCount = (payload.targets || []).length;
+      ctx.fillText(
+        isFlick && targetCount > 0
+          ? `${targetCount} TARGETS · ${payload.decals.length} SHOTS`
+          : `${payload.decals.length} SHOTS`,
+        panelX + panelW - 22,
+        panelY + 34
+      );
+
+      const plotX = panelX + 20, plotY = panelY + 52, plotW = panelW - 40, plotH = panelH - 96;
+      drawReportRoundRect(ctx, plotX, plotY, plotW, plotH, 8);
+      ctx.fillStyle = '#07090D';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.stroke();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(plotX, plotY, plotW, plotH);
+      ctx.clip();
+
+      const plotCx = plotX + plotW / 2;
+      const plotCy = plotY + plotH / 2;
+
+      if (isFlick) {
+        const safeCw = Math.max(1, payload.canvasWidth);
+        const safeCh = Math.max(1, payload.canvasHeight);
+        const innerW = plotW - 24;
+        const innerH = plotH - 24;
+        const uniformScale = Math.min(innerW / safeCw, innerH / safeCh);
+        const drawW = safeCw * uniformScale;
+        const drawH = safeCh * uniformScale;
+        const originX = plotX + (plotW - drawW) / 2;
+        const originY = plotY + (plotH - drawH) / 2;
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.02)';
+        ctx.fillRect(originX, originY, drawW, drawH);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(originX, originY, drawW, drawH);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.beginPath();
+        ctx.moveTo(originX + drawW / 2, originY); ctx.lineTo(originX + drawW / 2, originY + drawH);
+        ctx.moveTo(originX, originY + drawH / 2); ctx.lineTo(originX + drawW, originY + drawH / 2);
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.font = '500 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#6B7280';
+        ctx.fillText(`ARENA ${Math.round(safeCw)}×${Math.round(safeCh)}`, originX + 4, originY - 8);
+
+        (payload.targets || []).forEach(t => {
+          const tx = originX + t.x * uniformScale;
+          const ty = originY + t.y * uniformScale;
+          const tr = Math.max(4, t.radius * uniformScale);
+
+          ctx.beginPath();
+          ctx.arc(tx, ty, tr, 0, Math.PI * 2);
+          ctx.fillStyle = t.status === 'active' ? 'rgba(255, 153, 0, 0.24)' : 'rgba(255, 153, 0, 0.13)';
+          ctx.fill();
+          ctx.strokeStyle = t.status === 'active' ? '#FF9900' : 'rgba(255, 153, 0, 0.68)';
+          ctx.lineWidth = t.status === 'active' ? 1.5 : 1.1;
+          ctx.stroke();
+
+          if (t.status === 'active') {
+            ctx.beginPath();
+            ctx.arc(tx, ty, tr * 0.42, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 153, 0, 0.65)';
+            ctx.fill();
+          }
+        });
+
+        payload.decals.forEach(d => {
+          const px = originX + d.x * uniformScale;
+          const py = originY + d.y * uniformScale;
+          ctx.beginPath();
+          ctx.arc(px, py, d.type === 'hit' ? 3.2 : 2.7, 0, Math.PI * 2);
+          ctx.fillStyle = d.type === 'hit' ? '#22C55E' : '#FDE047';
+          ctx.fill();
+          ctx.strokeStyle = d.type === 'hit' ? '#FFFFFF' : 'rgba(0, 0, 0, 0.7)';
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+        });
+      } else {
+        const scale = 0.95;
+        [
+          { r: 45, fill: 'rgba(255, 153, 0, 0.16)', stroke: '#FF9900', width: 1.5 },
+          { r: 30, fill: 'rgba(255, 255, 255, 0.02)', stroke: 'rgba(255, 153, 0, 0.4)', width: 1 },
+          { r: 15, fill: 'rgba(239, 68, 68, 0.24)', stroke: '#EF4444', width: 1.5 }
+        ].forEach(ring => {
+          ctx.beginPath();
+          ctx.arc(plotCx, plotCy, ring.r * scale, 0, Math.PI * 2);
+          ctx.fillStyle = ring.fill;
+          ctx.fill();
+          ctx.strokeStyle = ring.stroke;
+          ctx.lineWidth = ring.width;
+          ctx.stroke();
+        });
+
+        const cwCenter = payload.canvasWidth / 2;
+        const chCenter = payload.canvasHeight / 2;
+        payload.decals.forEach(d => {
+          const px = plotCx + (d.x - cwCenter) * scale;
+          const py = plotCy + (d.y - chCenter) * scale;
+          ctx.beginPath();
+          ctx.arc(px, py, d.type === 'hit' ? 4.2 : 3.4, 0, Math.PI * 2);
+          ctx.fillStyle = d.type === 'hit' ? '#22C55E' : '#FDE047';
+          ctx.fill();
+          ctx.strokeStyle = d.type === 'hit' ? '#FFFFFF' : 'rgba(0, 0, 0, 0.75)';
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+        });
+      }
+      ctx.restore();
+
+      const legendY = panelY + panelH - 16;
+      ctx.textAlign = 'left';
+      ctx.font = '600 12px "JetBrains Mono", sans-serif';
+
+      ctx.beginPath();
+      ctx.arc(plotX + 9, legendY - 4, 5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 153, 0, 0.25)';
+      ctx.fill();
+      ctx.strokeStyle = '#FF9900';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.fillStyle = '#FF9900';
+      ctx.fillText('TARGET', plotX + 20, legendY);
+
+      ctx.beginPath();
+      ctx.arc(plotX + 92, legendY - 4, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#22C55E';
+      ctx.fill();
+      ctx.fillStyle = '#22C55E';
+      ctx.fillText('HIT', plotX + 102, legendY);
+
+      ctx.beginPath();
+      ctx.arc(plotX + 148, legendY - 4, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#FDE047';
+      ctx.fill();
+      ctx.fillStyle = '#FDE047';
+      ctx.fillText(isFlick ? 'MISS' : 'SPREAD', plotX + 158, legendY);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.beginPath(); ctx.moveTo(56, H - 68); ctx.lineTo(W - 56, H - 68); ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.font = '500 14px "JetBrains Mono", sans-serif';
+      ctx.fillStyle = '#6B7280';
+      ctx.fillText('CS2 TACTICAL LAB · 1:1 CANVAS POINTER SYNC', 56, H - 38);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#9CA3AF';
+      ctx.fillText('AK-47 AIM TRAINER REPORT', W - 56, H - 38);
+
+      return c.toDataURL('image/png');
+    }
+
+    function openAimReportModal(targetMode) {
+      currentReportMode = targetMode;
+      const overlay = document.getElementById('flick-result-overlay');
+      const imgEl = document.getElementById('aim-report-img');
+      const titleEl = document.getElementById('report-modal-title');
+      const switchBtn = document.getElementById('btn-report-switch');
+      const fb = document.getElementById('report-share-feedback');
+      fb.classList.add('hidden');
+      fb.textContent = '';
+
+      if (targetMode === 'flick') {
+        const acc = shotsTotal > 0 ? Math.round((shotsHit / shotsTotal) * 100) : 0;
+        const kpsVal = timeLimit > 0 ? (shotsHit / timeLimit).toFixed(2) : '0.00';
+        const avgReact = reactionTimes.length > 0 ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length) : 0;
+        const rank = getFlickRank(acc, kpsVal);
+        currentReportUrl = generateAimReportDataUrl({
+          mode: 'flick',
+          mapName: currentAimTheme.name,
+          rank,
+          canvasWidth: aimSize.width,
+          canvasHeight: aimSize.height,
+          decals: aimDecals.slice(),
+          targets: flickTargetHistory.slice(),
+          durationSec: timeLimit,
+          score: flickScore,
+          accuracy: acc,
+          shotsHit,
+          shotsFired: shotsTotal,
+          kps: kpsVal,
+          avgReaction: avgReact,
+          maxCombo: flickMaxCombo
+        });
+        titleEl.textContent = '🏆 AK-47 GRID FLICK 사격 결과지';
+        switchBtn.textContent = '스프레이 연습';
+      } else {
+        const rank = getSprayRank(sprayLastStats.matchScore, sprayLastStats.onTarget);
+        currentReportUrl = generateAimReportDataUrl({
+          mode: 'spray',
+          mapName: currentAimTheme.name,
+          rank,
+          canvasWidth: aimSize.width,
+          canvasHeight: aimSize.height,
+          decals: aimDecals.slice(),
+          matchScore: sprayLastStats.matchScore,
+          avgVar: sprayLastStats.avgVar,
+          onTarget: sprayLastStats.onTarget,
+          rounds: sprayLastStats.rounds
+        });
+        titleEl.textContent = '🏆 AK-47 SPRAY TRACER 사격 결과지';
+        switchBtn.textContent = 'Grid Flick 이동';
+      }
+
+      imgEl.src = currentReportUrl;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function showReportFeedback(msg) {
+      const fb = document.getElementById('report-share-feedback');
+      fb.textContent = msg;
+      fb.classList.remove('hidden');
+    }
+
+    document.getElementById('report-close-btn').addEventListener('click', closeAimReportModal);
+    document.getElementById('btn-spray-view-report').addEventListener('click', () => {
+      if (sprayShots >= 3) openAimReportModal('spray');
+    });
+
+    document.getElementById('btn-report-download').addEventListener('click', () => {
+      if (!currentReportUrl) return;
+      const link = document.createElement('a');
+      link.href = currentReportUrl;
+      link.download = `cs2-ak47-${currentReportMode}-report-${Date.now()}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showReportFeedback('PNG 이미지로 저장되었습니다.');
+    });
+
+    document.getElementById('btn-report-share').addEventListener('click', async () => {
+      if (!currentReportUrl) return;
+      try {
+        const res = await fetch(currentReportUrl);
+        const blob = await res.blob();
+        const file = new File([blob], `cs2-ak47-${currentReportMode}-report.png`, { type: 'image/png' });
+
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: 'CS2 AK-47 에임 트레이너 사격 결과지',
+            text: currentReportMode === 'flick'
+              ? `Grid Flick (${timeLimit}초) · 점수 ${flickScore} · 명중률 ${shotsTotal > 0 ? Math.round((shotsHit / shotsTotal) * 100) : 0}%`
+              : `Spray Tracer (${sprayLastStats.rounds}발) · 반동 일치율 ${sprayLastStats.matchScore}% · 유효 타격 ${sprayLastStats.onTarget}/${sprayLastStats.rounds}`,
+            files: [file]
+          });
+          showReportFeedback('결과 이미지를 공유했습니다.');
+          return;
+        }
+
+        if (navigator.clipboard && typeof ClipboardItem !== 'undefined') {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          showReportFeedback('결과 이미지가 클립보드에 복사되었습니다.');
+          return;
+        }
+      } catch {}
+
+      try {
+        const summary = currentReportMode === 'flick'
+          ? `[CS2 AK-47 Grid Flick 결과] 점수 ${flickScore} · 명중률 ${shotsTotal > 0 ? Math.round((shotsHit / shotsTotal) * 100) : 0}%`
+          : `[CS2 AK-47 Spray Tracer 결과] 반동 일치율 ${sprayLastStats.matchScore}% · 유효 타격 ${sprayLastStats.onTarget}/${sprayLastStats.rounds}`;
+        await navigator.clipboard.writeText(summary);
+        showReportFeedback('사격 결과 요약이 클립보드에 복사되었습니다.');
+      } catch {
+        showReportFeedback('이미지 저장 버튼을 눌러 파일로 저장해 주세요.');
+      }
+    });
+
+    document.getElementById('btn-report-retry').addEventListener('click', () => {
+      if (currentReportMode === 'flick') {
+        startFlick();
+      } else {
+        closeAimReportModal();
+        resetSpray();
+      }
+    });
+
+    document.getElementById('btn-report-switch').addEventListener('click', () => {
+      switchToAimMode(currentReportMode === 'flick' ? 'spray' : 'flick');
+    });
+
+    function startFlick() {
+      syncAimCanvasSize();
+      isAimPlaying = true;
+      timerRemaining = timeLimit;
+      shotsTotal = 0;
+      shotsHit = 0;
+      flickScore = 0;
+      flickCombo = 0;
+      flickMaxCombo = 0;
+      reactionTimes = [];
+      aimDecals.length = 0;
+      aimSparks.length = 0;
+      initFlickTargets();
+
+      document.getElementById('hud-timer').textContent = timerRemaining + 's';
+      document.getElementById('hud-accuracy').textContent = '0%';
+      document.getElementById('hud-kps').textContent = '0.00';
+      document.getElementById('hud-reaction').textContent = '0 ms';
+      document.getElementById('hud-combo').textContent = '0x';
+      document.getElementById('hud-score').textContent = '0';
+
+      document.getElementById('flick-start-overlay').classList.add('hidden');
+      closeAimReportModal();
+      document.getElementById('aim-action-btn').textContent = '훈련 진행 중... (사격)';
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timerRemaining--;
+        document.getElementById('hud-timer').textContent = timerRemaining + 's';
+        if (timerRemaining <= 0) {
+          clearInterval(timerInterval);
+          finishFlick();
+        }
+      }, 1000);
+    }
+
+    function finishFlick() {
+      isAimPlaying = false;
+      document.getElementById('aim-action-btn').textContent = `Grid Flick 시작 (${timeLimit}초)`;
+      openAimReportModal('flick');
+    }
+
+    function resetSpray() {
+      sprayShots = 0;
+      sprayActive = false;
+      sprayFinished = false;
+      sprayLastStats = { matchScore: 0, avgVar: 0, onTarget: 0, rounds: 0 };
+      aimDecals.length = 0;
+      sprayUserOffsets = [];
+      clearInterval(sprayInterval);
+      document.getElementById('btn-spray-view-report').classList.add('hidden');
+      document.getElementById('hud-timer').textContent = '30 / 30';
+      document.getElementById('hud-accuracy').textContent = '측정 대기';
+      document.getElementById('hud-kps').textContent = '0 px';
+      document.getElementById('hud-reaction').textContent = '0 / 30';
+      document.getElementById('hud-combo').textContent = '0x';
+      document.getElementById('hud-score').textContent = '0';
+    }
+
+    document.getElementById('aim-action-btn').addEventListener('click', () => {
+      if (aimMode === 'flick') {
+        if (!isAimPlaying) startFlick();
+      } else {
+        closeAimReportModal();
+        resetSpray();
+      }
+    });
+
+    // Mouse Tracking on Aim Canvas (1:1 synchronized)
+    aimCanvas.addEventListener('mousemove', (e) => {
+      aimMouse = getAimCoords(e);
+    });
+
+    // Click / Fire Events (1:1 synchronized)
+    aimCanvas.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      aimMouse = getAimCoords(e);
+
+      if (aimMode === 'flick') {
+        if (!isAimPlaying) return;
+        shotsTotal++;
+        sound.playAK47();
+        muzzleTimer = 3;
+
+        let hitIndex = -1;
+        let bestDist = Infinity;
+        for (let i = 0; i < flickTargets.length; i++) {
+          const t = flickTargets[i];
+          const dist = Math.hypot(aimMouse.x - t.x, aimMouse.y - t.y);
+          if (dist <= t.radius && dist < bestDist) {
+            hitIndex = i;
+            bestDist = dist;
+          }
+        }
+        if (hitIndex !== -1) {
+          const t = flickTargets[hitIndex];
+          shotsHit++;
+          flickCombo++;
+          if (flickCombo > flickMaxCombo) flickMaxCombo = flickCombo;
+          const react = Math.round(performance.now() - t.spawn);
+          reactionTimes.push(react);
+          flickScore += Math.max(50, 400 - Math.min(350, react)) * 2;
+
+          sound.playDink();
+          aimDecals.push({ x: aimMouse.x, y: aimMouse.y, type: 'hit' });
+
+          const histTarget = flickTargetHistory.find(h => h.id === t.id);
+          if (histTarget) histTarget.status = 'hit';
+
+          // Respawn non-overlapping target
+          const nextT = createNonOverlappingTarget(hitIndex);
+          flickTargets[hitIndex] = nextT;
+          flickTargetHistory.push({ id: nextT.id, x: nextT.x, y: nextT.y, radius: nextT.radius, status: 'active' });
+        } else {
+          flickCombo = 0;
+          sound.playBodyHit();
+          aimDecals.push({ x: aimMouse.x, y: aimMouse.y, type: 'bullet' });
+        }
+
+        // Update HUD
+        const acc = Math.round((shotsHit / shotsTotal) * 100);
+        const elapsed = timeLimit - timerRemaining;
+        const kpsVal = elapsed > 0 ? (shotsHit / elapsed).toFixed(2) : '0.00';
+        const avgReact = reactionTimes.length > 0 ? Math.round(reactionTimes.reduce((a,b)=>a+b,0)/reactionTimes.length) : 0;
+        document.getElementById('hud-accuracy').textContent = acc + '%';
+        document.getElementById('hud-kps').textContent = kpsVal;
+        document.getElementById('hud-reaction').textContent = avgReact + ' ms';
+        document.getElementById('hud-combo').textContent = flickCombo + 'x';
+        document.getElementById('hud-score').textContent = flickScore;
+      } else if (aimMode === 'spray') {
+        if (sprayActive) return;
+        closeAimReportModal();
+        isMouseDown = true;
+        sprayActive = true;
+        sprayFinished = false;
+        document.getElementById('btn-spray-view-report').classList.add('hidden');
+        sprayStartPos = { x: aimMouse.x, y: aimMouse.y };
+        sprayUserOffsets = [];
+        sprayShots = 0;
+        aimDecals.length = 0;
+        fireSprayBullet();
+
+        clearInterval(sprayInterval);
+        sprayInterval = setInterval(() => {
+          if (!isMouseDown || sprayShots >= 30) {
+            clearInterval(sprayInterval);
+            finishSpray();
+            return;
+          }
+          fireSprayBullet();
+        }, 100); // 600 RPM = 100ms
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      isMouseDown = false;
+      if (aimMode === 'spray' && sprayActive) {
+        clearInterval(sprayInterval);
+        finishSpray();
+      }
+    });
+
+    function fireSprayBullet() {
+      if (sprayShots >= 30) return;
+      const bIdx = sprayShots;
+      const recoil = recoilPattern[bIdx];
+      const cx = aimSize.width / 2;
+      const cy = aimSize.height / 2;
+
+      const userDx = aimMouse.x - sprayStartPos.x;
+      const userDy = aimMouse.y - sprayStartPos.y;
+      sprayUserOffsets.push({ x: userDx, y: userDy });
+
+      // Impact on target
+      const impactX = cx + recoil.x + userDx;
+      const impactY = cy + recoil.y + userDy;
+
+      sound.playAK47();
+      muzzleTimer = 3;
+
+      const dist = Math.hypot(impactX - cx, impactY - cy);
+      if (dist <= 45) {
+        sound.playDink();
+        aimDecals.push({ x: impactX, y: impactY, type: 'hit', num: bIdx + 1 });
+      } else {
+        aimDecals.push({ x: impactX, y: impactY, type: 'bullet', num: bIdx + 1 });
+      }
+
+      sprayShots++;
+      document.getElementById('hud-timer').textContent = `${30 - sprayShots} / 30`;
+    }
+
+    function finishSpray() {
+      if (!sprayActive && sprayFinished) return;
+      sprayActive = false;
+      sprayFinished = true;
+      const cx = aimSize.width / 2;
+      const cy = aimSize.height / 2;
+      let onTarget = 0;
+      let totalDist = 0;
+      let matchScore = 0;
+
+      aimDecals.forEach((d, idx) => {
+        const dist = Math.hypot(d.x - cx, d.y - cy);
+        totalDist += dist;
+        if (dist <= 45) onTarget++;
+
+        if (idx < recoilPattern.length && sprayUserOffsets[idx]) {
+          const ideal = recoilPattern[idx];
+          const user = sprayUserOffsets[idx];
+          const err = Math.hypot(user.x - ideal.cx, user.y - ideal.cy);
+          matchScore += Math.max(0, 100 - (err / 80) * 100);
+        }
+      });
+
+      const avgVar = aimDecals.length ? Math.round(totalDist / aimDecals.length) : 0;
+      const finalMatch = aimDecals.length ? Math.round(matchScore / aimDecals.length) : 0;
+      sprayLastStats = {
+        matchScore: finalMatch,
+        avgVar,
+        onTarget,
+        rounds: aimDecals.length
+      };
+
+      document.getElementById('hud-accuracy').textContent = finalMatch + '%';
+      document.getElementById('hud-kps').textContent = '±' + avgVar + 'px';
+      document.getElementById('hud-reaction').textContent = onTarget + ' / 30';
+
+      if (aimDecals.length >= 3) {
+        document.getElementById('btn-spray-view-report').classList.remove('hidden');
+        openAimReportModal('spray');
+      }
+    }
+
+    // Main 60FPS Aim Canvas Loop
+    function renderAim() {
+      const { width: w, height: h, dpr } = aimSize;
+      aimCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // 1. Background
+      aimCtx.fillStyle = currentAimTheme.bg;
+      aimCtx.fillRect(0, 0, w, h);
+
+      // Grid
+      aimCtx.strokeStyle = currentAimTheme.grid;
+      aimCtx.lineWidth = 1;
+      for (let x = 0; x < w; x += 40) {
+        aimCtx.beginPath();
+        aimCtx.moveTo(x, 0);
+        aimCtx.lineTo(x, h);
+        aimCtx.stroke();
+      }
+      for (let y = 0; y < h; y += 40) {
+        aimCtx.beginPath();
+        aimCtx.moveTo(0, y);
+        aimCtx.lineTo(w, y);
+        aimCtx.stroke();
+      }
+
+      // 2. Targets & Guides
+      if (aimMode === 'flick') {
+        if (isAimPlaying) {
+          flickTargets.forEach(t => {
+            aimCtx.beginPath();
+            aimCtx.arc(t.x, t.y, t.radius, 0, Math.PI * 2);
+            aimCtx.fillStyle = 'rgba(255, 153, 0, 0.25)';
+            aimCtx.fill();
+            aimCtx.strokeStyle = '#FF9900';
+            aimCtx.lineWidth = 2;
+            aimCtx.stroke();
+
+            aimCtx.beginPath();
+            aimCtx.arc(t.x, t.y, t.radius * 0.5, 0, Math.PI * 2);
+            aimCtx.fillStyle = '#FF9900';
+            aimCtx.fill();
+          });
+        }
+      } else if (aimMode === 'spray') {
+        const cx = w / 2;
+        const cy = h / 2;
+        // Central Target Rings
+        aimCtx.beginPath();
+        aimCtx.arc(cx, cy, 45, 0, Math.PI * 2);
+        aimCtx.fillStyle = 'rgba(20, 24, 40, 0.7)';
+        aimCtx.fill();
+        aimCtx.strokeStyle = 'rgba(255, 153, 0, 0.5)';
+        aimCtx.lineWidth = 2;
+        aimCtx.stroke();
+
+        aimCtx.beginPath();
+        aimCtx.arc(cx, cy, 15, 0, Math.PI * 2);
+        aimCtx.fillStyle = 'rgba(255, 0, 60, 0.3)';
+        aimCtx.fill();
+        aimCtx.strokeStyle = '#FF003C';
+        aimCtx.stroke();
+
+        // Recoil guide
+        if (showGuide) {
+          // Counter-recoil guide line (Green)
+          aimCtx.beginPath();
+          recoilPattern.forEach((p, idx) => {
+            const gx = cx + p.cx;
+            const gy = cy + p.cy;
+            if (idx === 0) aimCtx.moveTo(gx, gy);
+            else aimCtx.lineTo(gx, gy);
+          });
+          aimCtx.strokeStyle = 'rgba(0, 255, 0, 0.5)';
+          aimCtx.lineWidth = 2;
+          aimCtx.stroke();
+        }
+      }
+
+      // 3. Decals
+      aimDecals.forEach(d => {
+        aimCtx.beginPath();
+        aimCtx.arc(d.x, d.y, d.type === 'hit' ? 5 : 3.5, 0, Math.PI * 2);
+        aimCtx.fillStyle = d.type === 'hit' ? '#00FF00' : 'rgba(20, 20, 20, 0.8)';
+        aimCtx.fill();
+        aimCtx.strokeStyle = d.type === 'hit' ? '#FFFFFF' : '#FF9900';
+        aimCtx.lineWidth = 1;
+        aimCtx.stroke();
+        if (d.num) {
+          aimCtx.fillStyle = '#FFFFFF';
+          aimCtx.font = '9px monospace';
+          aimCtx.fillText(d.num, d.x + 5, d.y - 3);
+        }
+      });
+
+      // 4. Muzzle flash
+      if (muzzleTimer > 0) {
+        aimCtx.fillStyle = `rgba(255, 180, 0, ${muzzleTimer * 0.1})`;
+        aimCtx.fillRect(0, 0, w, h);
+        muzzleTimer--;
+      }
+
+      // 5. Classic Neon Green Crosshair (#00FF00) only if enabled
+      if (showCrosshair) {
+        const mx = aimMouse.x;
+        const my = aimMouse.y;
+        const gap = 2;
+        const len = 6;
+        const thick = 2;
+
+        // 1px Black outline
+        aimCtx.strokeStyle = '#000000';
+        aimCtx.lineWidth = thick + 2;
+        aimCtx.beginPath();
+        aimCtx.moveTo(mx, my - gap); aimCtx.lineTo(mx, my - gap - len);
+        aimCtx.moveTo(mx, my + gap); aimCtx.lineTo(mx, my + gap + len);
+        aimCtx.moveTo(mx - gap, my); aimCtx.lineTo(mx - gap - len, my);
+        aimCtx.moveTo(mx + gap, my); aimCtx.lineTo(mx + gap + len, my);
+        aimCtx.stroke();
+
+        // Neon green inner line
+        aimCtx.strokeStyle = '#00FF00';
+        aimCtx.lineWidth = thick;
+        aimCtx.beginPath();
+        aimCtx.moveTo(mx, my - gap); aimCtx.lineTo(mx, my - gap - len);
+        aimCtx.moveTo(mx, my + gap); aimCtx.lineTo(mx, my + gap + len);
+        aimCtx.moveTo(mx - gap, my); aimCtx.lineTo(mx - gap - len, my);
+        aimCtx.moveTo(mx + gap, my); aimCtx.lineTo(mx + gap + len, my);
+        aimCtx.stroke();
+      }
+
+      requestAnimationFrame(renderAim);
+    }
+    requestAnimationFrame(renderAim);
+  </script>
+</body>
+</html>

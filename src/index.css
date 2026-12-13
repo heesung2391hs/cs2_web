@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #090B10;
+    --bg-surface: #10131B;
+    --bg-elevated: #161A24;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --cs-amber: #F59E0B;
+    --cs-cyan: #38BDF8;
+    --cs-green: #00FF00;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #090B10;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #090B10;
+    color: #E5E7EB;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.005em;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-display {
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  .font-mono-nums {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090B10;
+}
+::-webkit-scrollbar-thumb {
+  background: #1F2533;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F59E0B;
+}
+
+/* Custom In-Canvas Crosshair styling */
+.cursor-crosshair-cs2 {
+  cursor: crosshair;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

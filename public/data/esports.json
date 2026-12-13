@@ -1,0 +1,714 @@
+{
+  "source": "Liquipedia Counter-Strike 2",
+  "fetchedAt": 1796026714917,
+  "liveCount": 2,
+  "majorCount": 59,
+  "liveAndUpcoming": [
+    {
+      "id": "1796018400-The One-TBD-0",
+      "status": "live",
+      "teamA": {
+        "name": "The One",
+        "fullName": "The One",
+        "logo": "https://liquipedia.net/commons/images/thumb/8/8a/TheOne_darkmode.png/25px-TheOne_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_4",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1796018400,
+      "winner": null
+    },
+    {
+      "id": "1796026200-FLY-TBD-1",
+      "status": "live",
+      "teamA": {
+        "name": "FLY",
+        "fullName": "FlyQuest",
+        "logo": "https://liquipedia.net/commons/images/thumb/b/b2/FlyQuest_2021_allmode.png/51px-FlyQuest_2021_allmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_4",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1796026200,
+      "winner": null
+    },
+    {
+      "id": "1796030100-Astralis-TBD-2",
+      "status": "upcoming",
+      "teamA": {
+        "name": "Astralis",
+        "fullName": "Astralis",
+        "logo": "https://liquipedia.net/commons/images/thumb/3/3d/Astralis_2020_allmode.png/41px-Astralis_2020_allmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_4",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1796030100,
+      "winner": null
+    },
+    {
+      "id": "1796036400-100T-TBD-3",
+      "status": "upcoming",
+      "teamA": {
+        "name": "100T",
+        "fullName": "100 Thieves",
+        "logo": "https://liquipedia.net/commons/images/thumb/5/57/100_Thieves_full_darkmode.png/86px-100_Thieves_full_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_4",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1796036400,
+      "winner": null
+    },
+    {
+      "id": "1796036400-NIP-TBD-5",
+      "status": "upcoming",
+      "teamA": {
+        "name": "NIP",
+        "fullName": "Ninjas in Pyjamas",
+        "logo": "https://liquipedia.net/commons/images/thumb/b/b7/Ninjas_in_Pyjamas_2021_darkmode.png/50px-Ninjas_in_Pyjamas_2021_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_4",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1796036400,
+      "winner": null
+    },
+    {
+      "id": "1796104800-TBD-TBD-8",
+      "status": "upcoming",
+      "teamA": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_5",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1796104800,
+      "winner": null
+    },
+    {
+      "id": "1796113800-TBD-TBD-9",
+      "status": "upcoming",
+      "teamA": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_5",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1796113800,
+      "winner": null
+    },
+    {
+      "id": "1796122800-TBD-TBD-10",
+      "status": "upcoming",
+      "teamA": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_5",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1796122800,
+      "winner": null
+    },
+    {
+      "id": "1797143400-TBD-TBD-15",
+      "status": "upcoming",
+      "teamA": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Playoffs#Results",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1797143400,
+      "winner": null
+    },
+    {
+      "id": "1797156000-TBD-TBD-16",
+      "status": "upcoming",
+      "teamA": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo5",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Playoffs#Results",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1797156000,
+      "winner": null
+    },
+    {
+      "id": "1796036400-Apogee-TBD-4",
+      "status": "upcoming",
+      "teamA": {
+        "name": "Apogee",
+        "fullName": "Betclic Apogee Esports",
+        "logo": "https://liquipedia.net/commons/images/thumb/9/9d/Betclic_Apogee_Esports_darkmode.png/53px-Betclic_Apogee_Esports_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "Journey Winter 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter#Group_A",
+      "isMajorOrHighlighted": false,
+      "timestamp": 1796036400,
+      "winner": null
+    },
+    {
+      "id": "1796038200-Beavers-TBD-6",
+      "status": "upcoming",
+      "teamA": {
+        "name": "Beavers",
+        "fullName": "Bad Beavers",
+        "logo": "https://liquipedia.net/commons/images/thumb/b/b7/Bad_Beavers_allmode.png/50px-Bad_Beavers_allmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "United21 Season 59",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/United21/Season_59#Group_D",
+      "isMajorOrHighlighted": false,
+      "timestamp": 1796038200,
+      "winner": null
+    },
+    {
+      "id": "1796047200-Fnatic-TBD-7",
+      "status": "upcoming",
+      "teamA": {
+        "name": "Fnatic",
+        "fullName": "Fnatic",
+        "logo": "https://liquipedia.net/commons/images/thumb/f/f9/Fnatic_2020_allmode.png/77px-Fnatic_2020_allmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "Journey Winter 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter#Group_A",
+      "isMajorOrHighlighted": false,
+      "timestamp": 1796047200,
+      "winner": null
+    },
+    {
+      "id": "1796122800-B8-TBD-11",
+      "status": "upcoming",
+      "teamA": {
+        "name": "B8",
+        "fullName": "B8",
+        "logo": "https://liquipedia.net/commons/images/thumb/a/a6/B8_darkmode.png/42px-B8_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "Journey Winter 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter#Group_B",
+      "isMajorOrHighlighted": false,
+      "timestamp": 1796122800,
+      "winner": null
+    },
+    {
+      "id": "1796209200-IC-TBD-12",
+      "status": "upcoming",
+      "teamA": {
+        "name": "IC",
+        "fullName": "IC Esports",
+        "logo": "https://liquipedia.net/commons/images/thumb/c/c6/Inner_Circle_2025_allmode.png/43px-Inner_Circle_2025_allmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "Journey Winter 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter#Group_C",
+      "isMajorOrHighlighted": false,
+      "timestamp": 1796209200,
+      "winner": null
+    },
+    {
+      "id": "1796295600-BIG-TBD-13",
+      "status": "upcoming",
+      "teamA": {
+        "name": "BIG",
+        "fullName": "BIG",
+        "logo": "https://liquipedia.net/commons/images/thumb/6/69/BIG_2020_darkmode.png/35px-BIG_2020_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "Journey Winter 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/Journey/2026/Winter#Group_D",
+      "isMajorOrHighlighted": false,
+      "timestamp": 1796295600,
+      "winner": null
+    }
+  ],
+  "recent": [
+    {
+      "id": "1796018400-Liquid-TBD-0",
+      "status": "recent",
+      "teamA": {
+        "name": "Liquid",
+        "fullName": "Team Liquid",
+        "logo": "https://liquipedia.net/commons/images/thumb/5/59/Team_Liquid_2024_darkmode.png/44px-Team_Liquid_2024_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_4",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1796018400,
+      "winner": null
+    },
+    {
+      "id": "1795947600-FUT-TBD-1",
+      "status": "recent",
+      "teamA": {
+        "name": "FUT",
+        "fullName": "FUT Esports",
+        "logo": "https://liquipedia.net/commons/images/thumb/0/08/Futbolist_2021_darkmode.png/26px-Futbolist_2021_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_3",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795947600,
+      "winner": "A"
+    },
+    {
+      "id": "1795947000-Imperial-TBD-2",
+      "status": "recent",
+      "teamA": {
+        "name": "Imperial",
+        "fullName": "Imperial Esports",
+        "logo": "https://liquipedia.net/commons/images/thumb/9/93/Imperial_Esports_2022_allmode.png/44px-Imperial_Esports_2022_allmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_3",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795947000,
+      "winner": null
+    },
+    {
+      "id": "1795940400-EF-TBD-3",
+      "status": "recent",
+      "teamA": {
+        "name": "EF",
+        "fullName": "Eternal Fire",
+        "logo": "https://liquipedia.net/commons/images/thumb/e/ec/Eternal_Fire_2023_allmode.png/95px-Eternal_Fire_2023_allmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_3",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795940400,
+      "winner": "A"
+    },
+    {
+      "id": "1795939200-G2-TBD-4",
+      "status": "recent",
+      "teamA": {
+        "name": "G2",
+        "fullName": "G2 Esports",
+        "logo": "https://liquipedia.net/commons/images/thumb/c/cd/G2_Esports_2019_darkmode.png/44px-G2_Esports_2019_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo3",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_3",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795939200,
+      "winner": "A"
+    },
+    {
+      "id": "1795936200-NAVI-TBD-5",
+      "status": "recent",
+      "teamA": {
+        "name": "NAVI",
+        "fullName": "Natus Vincere",
+        "logo": "https://liquipedia.net/commons/images/thumb/9/95/Natus_Vincere_2021_allmode.png/57px-Natus_Vincere_2021_allmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo1",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_3",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795936200,
+      "winner": "A"
+    },
+    {
+      "id": "1795936200-MongolZ-TBD-6",
+      "status": "recent",
+      "teamA": {
+        "name": "MongolZ",
+        "fullName": "The MongolZ",
+        "logo": "https://liquipedia.net/commons/images/thumb/2/2b/The_MongolZ_2024_03_allmode.png/39px-The_MongolZ_2024_03_allmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo1",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_3",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795936200,
+      "winner": "A"
+    },
+    {
+      "id": "1795932000-NIP-TBD-7",
+      "status": "recent",
+      "teamA": {
+        "name": "NIP",
+        "fullName": "Ninjas in Pyjamas",
+        "logo": "https://liquipedia.net/commons/images/thumb/b/b7/Ninjas_in_Pyjamas_2021_darkmode.png/50px-Ninjas_in_Pyjamas_2021_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo1",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_3",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795932000,
+      "winner": "A"
+    },
+    {
+      "id": "1795932000-100T-TBD-8",
+      "status": "recent",
+      "teamA": {
+        "name": "100T",
+        "fullName": "100 Thieves",
+        "logo": "https://liquipedia.net/commons/images/thumb/5/57/100_Thieves_full_darkmode.png/86px-100_Thieves_full_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo1",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_3",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795932000,
+      "winner": null
+    },
+    {
+      "id": "1795872600-FLY-TBD-9",
+      "status": "recent",
+      "teamA": {
+        "name": "FLY",
+        "fullName": "FlyQuest",
+        "logo": "https://liquipedia.net/commons/images/thumb/b/b2/FlyQuest_2021_allmode.png/51px-FlyQuest_2021_allmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo1",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_2",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795872600,
+      "winner": "A"
+    },
+    {
+      "id": "1795869900-NAVI-TBD-10",
+      "status": "recent",
+      "teamA": {
+        "name": "NAVI",
+        "fullName": "Natus Vincere",
+        "logo": "https://liquipedia.net/commons/images/thumb/9/95/Natus_Vincere_2021_allmode.png/57px-Natus_Vincere_2021_allmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo1",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_2",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795869900,
+      "winner": null
+    },
+    {
+      "id": "1795867200-MIBR-TBD-11",
+      "status": "recent",
+      "teamA": {
+        "name": "MIBR",
+        "fullName": "MIBR",
+        "logo": "https://liquipedia.net/commons/images/thumb/7/72/MIBR_2018_darkmode.png/100px-MIBR_2018_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo1",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_2",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795867200,
+      "winner": "A"
+    },
+    {
+      "id": "1795866000-FUT-TBD-12",
+      "status": "recent",
+      "teamA": {
+        "name": "FUT",
+        "fullName": "FUT Esports",
+        "logo": "https://liquipedia.net/commons/images/thumb/0/08/Futbolist_2021_darkmode.png/26px-Futbolist_2021_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo1",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_2",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795866000,
+      "winner": "A"
+    },
+    {
+      "id": "1795861800-The One-TBD-13",
+      "status": "recent",
+      "teamA": {
+        "name": "The One",
+        "fullName": "The One",
+        "logo": "https://liquipedia.net/commons/images/thumb/8/8a/TheOne_darkmode.png/25px-TheOne_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo1",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_2",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795861800,
+      "winner": "A"
+    },
+    {
+      "id": "1795860900-Liquid-TBD-14",
+      "status": "recent",
+      "teamA": {
+        "name": "Liquid",
+        "fullName": "Team Liquid",
+        "logo": "https://liquipedia.net/commons/images/thumb/5/59/Team_Liquid_2024_darkmode.png/44px-Team_Liquid_2024_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo1",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_2",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795860900,
+      "winner": "A"
+    },
+    {
+      "id": "1795857900-G2-TBD-15",
+      "status": "recent",
+      "teamA": {
+        "name": "G2",
+        "fullName": "G2 Esports",
+        "logo": "https://liquipedia.net/commons/images/thumb/c/cd/G2_Esports_2019_darkmode.png/44px-G2_Esports_2019_darkmode.png"
+      },
+      "teamB": {
+        "name": "TBD",
+        "fullName": "TBD",
+        "logo": null
+      },
+      "scoreA": null,
+      "scoreB": null,
+      "bestOf": "Bo1",
+      "tournament": "PGL Major Singapore 2026",
+      "tournamentUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2#Round_2",
+      "isMajorOrHighlighted": true,
+      "timestamp": 1795857900,
+      "winner": "A"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "source": "Steam Official Announcements (AppID 730)",
+  "fetchedAt": 1797166321960,
+  "notes": [
+    {
+      "id": "1851729137123967",
+      "title": "The PGL Singapore Major Grand Finals",
+      "date": 1797102140,
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137123967",
+      "author": "COMPLEX",
+      "highlights": [
+        "{STEAM_CLAN_LOC_IMAGE}/3381077/fc872e428a2ea89432ed86e31b273e76dc645048.png",
+        "Two teams remain and the Grand Finals of the PGL Singapore Major are set!",
+        "FURIA have advanced to their second consecutive Major Grand Finals by defeating Team Spirit 2-1 in the Quarterfinals and The One 2-0 in the Semifinals. In the Semifinals, FURIA were dominant on Cache, winning 13:2, and booked their ticket to Championship Sunday by finishing off the series 13:9 on Dust II.",
+        "On the other side of the bracket, Natus Vincere have been undefeated in the Playoffs, defeating FUT and G2 Esports 2-0 in the Quarters and Semis. In the Semifinals, Natus Vincere took Mirage 13:9 and punched their ticket to the Grand Finals on Dust II, comfortably winning 13:4."
+      ]
+    },
+    {
+      "id": "1851095567592272",
+      "title": "Playoffs at the PGL Singapore Major",
+      "date": 1796750502,
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567592272",
+      "author": "COMPLEX",
+      "highlights": [
+        "https://clan.fastly.steamstatic.com/images/3381077/337a1000a0f1527221309a0505207d3b464f07de.png",
+        "The Playoffs of the PGL Major Singapore 2026 are upon us, and eight teams have advanced to Singapore Indoor Stadium to compete for a Major Championship.",
+        "In Stage III, FURIA and FUT advanced with perfect records, finishing 3-0. G2 Esports, Vitality, and The One advanced at 3-1, and Ninjas in Pyjamas, Natus Vincere, and Team Spirit were the last three teams in with 3-2 records.",
+        "Stage III standings set up the following Quarterfinals matchups, which take place on December 10th and 11th:"
+      ]
+    },
+    {
+      "id": "1849827110444052",
+      "title": "Counter-Strike 2 Update",
+      "date": 1795474927,
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110444052",
+      "author": "Vitaliy",
+      "highlights": [
+        "[ MAPS ]",
+        "Cobblestone",
+        "Fixed a spot in princess tower where the bomb could be thrown out of reach",
+        "Fixed some bad wall bang locations"
+      ]
+    },
+    {
+      "id": "1849827110426557",
+      "title": "Counter-Strike 2 Update",
+      "date": 1795049879,
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110426557",
+      "author": "Vitaliy",
+      "highlights": [
+        "[ MAPS ]",
+        "Cobblestone",
+        "Fixed some walkable ledges in long A",
+        "Fixed map issue that was loading an empty skybox"
+      ]
+    }
+  ]
+}
